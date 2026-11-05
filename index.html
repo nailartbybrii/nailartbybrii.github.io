@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c1911'/%3E%3Cpath d='M32 12c-7 0-11 6-11 14v22a11 11 0 0 0 22 0V26c0-8-4-14-11-14z' fill='%23ebe2d3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --page:#e8e3d9; --paper:#f2eee5; --paper-2:#ece6da; --cream:#f7f3ea;
@@ -323,6 +323,93 @@ footer .own{display:block;margin-top:22px;font-size:10px;letter-spacing:.3em;tex
 .inspo-hint{font-size:11px;color:var(--muted);margin:0 0 18px;line-height:1.5}
 .file-in{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 
+/* ---------- booking steps ---------- */
+.step{border:1px solid var(--line-2);border-radius:20px;padding:14px 14px 16px;margin:0 0 14px;background:rgba(255,255,255,.28);transition:border-color .3s var(--ease), background .3s var(--ease), box-shadow .3s var(--ease)}
+.step.ok{border-color:var(--line);background:rgba(255,255,255,.42)}
+.step.skipped{opacity:.6}
+.step.need{border-color:#b9715e;box-shadow:0 0 0 3px rgba(185,113,94,.16);animation:nudge .45s var(--ease)}
+.step-h{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.step-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--choc);font-family:var(--serif);font-size:17px;font-weight:600;color:var(--choc);transition:all .3s var(--ease)}
+.step.ok .step-n{background:var(--choc);color:var(--cream)}
+.step-n svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.step-l{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.15}
+.step-l b{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--ink)}
+.step-t{font-family:var(--serif);font-size:22px;font-weight:600;font-style:italic;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.lens{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:10px 6px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.35);color:var(--ink);text-align:center;transition:all .25s var(--ease)}
+.opt:hover{border-color:var(--choc)}
+.opt .o-nm{font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1.25}
+.opt .o-pr{font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
+.opt .o-sub{font-size:10.5px;color:var(--muted);line-height:1.35}
+.opt.on{background:var(--choc);border-color:var(--choc);color:var(--cream);box-shadow:0 10px 20px -12px rgba(44,25,17,.8);transform:translateY(-1px)}
+.opt.on .o-pr,.opt.on .o-sub{color:var(--tan)}
+.opt.len{padding:8px 2px 8px;min-height:84px}
+.opt.len .o-nm{font-size:11px;font-weight:600;line-height:1.15}
+@media (max-width:360px){.opts.lens{gap:4px}.opt.len{padding:8px 1px}.opt.len .o-nm{font-size:10px;letter-spacing:0}}
+.opt.len svg{width:20px;height:30px}
+.opt.len svg path{fill:var(--paper-2);stroke:var(--ink-2);stroke-width:1.2}
+.opt.len svg path.cut{fill:none;stroke-width:.9;opacity:.5}
+.opt.len.on svg path{fill:#d9b8a8;stroke:var(--cream)}
+.step .shapes{margin-bottom:0}
+.step .shape span{font-weight:600}
+.skip-msg{margin:0;font-size:13px;color:var(--muted);font-style:italic}
+.sq-tog{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.35);text-align:left;transition:all .25s var(--ease)}
+.sq-tog .sw{flex:none;width:44px;height:26px;border-radius:99px;background:var(--line-2);position:relative;transition:background .25s}
+.sq-tog .sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .25s var(--ease)}
+.sq-tog .sq-txt{flex:1;display:flex;flex-direction:column}
+.sq-tog .sq-txt b{font-size:14px;font-weight:600}
+.sq-tog .sq-txt small{font-size:11.5px;color:var(--muted)}
+.sq-tog .o-pr{font-size:12.5px;color:var(--ink-2);font-weight:600}
+.sq-tog.on{border-color:var(--choc);background:rgba(255,255,255,.6)}
+.sq-tog.on .sw{background:var(--choc)}
+.sq-tog.on .sw i{transform:translateX(18px)}
+.svc-total{margin:0 2px 6px}
+.svc-total #svcCount{display:flex;flex-direction:column;gap:2px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--ink)}
+.svc-total #svcCount small{font-size:11px;letter-spacing:.02em;text-transform:none;font-weight:400;color:var(--muted)}
+.ticket .r.where{flex-direction:column;gap:4px;padding:14px 0}
+.ticket .r.where b{font-family:var(--serif);font-size:21px;font-weight:600;text-align:left;line-height:1.2}
+.ticket .r b{text-align:right}
+.menu-grp{margin:0 0 14px}
+.menu-h{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--ink);margin:16px 0 2px;display:flex;gap:10px;align-items:baseline}
+.menu-h span{color:var(--muted);font-weight:500}
+.menu-line{margin:6px 2px 0;font-family:var(--serif);font-size:18px;color:var(--ink-2)}
+@keyframes nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* ---------- earnings ---------- */
+.tabs{grid-template-columns:repeat(4,1fr)}
+.tab{letter-spacing:.14em;font-size:9.5px}
+.earn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.55);border:1px dashed var(--line)}
+.earn.logged{border-style:solid;border-color:var(--line-2);justify-content:space-between;font-size:13px}
+.earn.logged b{font-family:var(--serif);font-size:19px}
+.earn .lb2{flex-basis:100%;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.earn-in{flex:1;display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);min-width:90px}
+.earn-in i{font-style:normal;font-family:var(--serif);font-size:20px;color:var(--muted)}
+.earn-in input{width:100%;border:0;background:transparent;font-size:18px;padding:6px 2px;outline:none}
+.m-hero{text-align:center;padding:4px 0 6px}
+.m-big{display:block;font-family:var(--serif);font-size:52px;font-weight:500;line-height:1.05;margin:6px 0 4px}
+.m-sub{font-size:12px;color:var(--muted)}
+.m-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 4px}
+.m-tiles div{border:1px solid var(--line-2);border-radius:14px;padding:12px 6px;text-align:center;background:rgba(255,255,255,.35)}
+.m-tiles b{display:block;font-family:var(--serif);font-size:22px;font-weight:500}
+.m-tiles span{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.m-count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:#b9715e;color:#fff;font-family:var(--sans,inherit);font-style:normal;font-size:12px;vertical-align:middle}
+.m-row{border:1px solid var(--line-2);border-radius:16px;padding:12px 14px;margin-bottom:10px;background:rgba(255,255,255,.35)}
+.m-row.need{border-color:#dfb9ae}
+.m-row .earn{margin-top:10px}
+.m-who b{display:block;font-size:14px}
+.m-who span{font-size:12px;color:var(--ink-2)}
+.m-amt{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.m-amt b{font-family:var(--serif);font-size:22px}
+.sub-sec{margin:20px 0 8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.sub-sec b{color:var(--ink);font-weight:700}
+.chk.sm{font-size:12.5px;margin:-2px 0 12px;color:var(--ink-2)}
+.chk.sm input{width:16px;height:16px}
+.field.desc{margin:-2px 0 14px}
+.field.desc input{font-size:13px;padding:6px 2px}
+.appt .det{font-weight:600;color:var(--ink)}
+
 /* ---------- seasonal themes ---------- */
 #client{position:relative;z-index:1}
 #client .frame{z-index:2}
@@ -441,7 +528,7 @@ body[data-season="dec"]{background-image:radial-gradient(120% 70% at 50% 0%, #f1
   <section class="panel reveal" id="menuPanel">
     <div class="p-kick">The Menu</div>
     <div class="p-title">Services &amp; Pricing</div>
-    <p class="menu-hint">Mix and match. Pick as many as you like when you book.</p>
+    <p class="menu-hint">When you book, you’ll pick one option from each step.</p>
     <div id="menuList"></div>
   </section>
 
@@ -498,6 +585,7 @@ body[data-season="dec"]{background-image:radial-gradient(120% 70% at 50% 0%, #f1
     <div class="tabs" role="tablist">
       <button class="tab on" data-tab="cal">Calendar</button>
       <button class="tab" data-tab="list">Bookings</button>
+      <button class="tab" data-tab="money">Earnings</button>
       <button class="tab" data-tab="set">Settings</button>
     </div>
 
@@ -529,6 +617,10 @@ body[data-season="dec"]{background-image:radial-gradient(120% 70% at 50% 0%, #f1
         </div>
         <div id="apptList"></div>
       </section>
+    </div>
+
+    <div data-pane="money" hidden>
+      <section class="panel" style="margin-top:0" id="moneyPanel"></section>
     </div>
 
     <div data-pane="set" hidden>
@@ -578,7 +670,10 @@ function demoData(){
       location: 'Near GCU · Phoenix, AZ', locationNote: 'Exact address is sent after you book.', timezone: 'America/Phoenix',
       weeklySlots: { 0: ['09:00','12:00','15:00','18:30'], 1: ['18:00'], 2: ['18:00'], 3: ['18:00'], 4: ['18:00'], 5: ['18:00'], 6: ['09:00','12:00','15:00','18:30'] },
       appointmentMinutes: 120, minNoticeHours: 12, maxDaysOut: 60, cancelHours: 24,
-      services: [{ id: 'gelx', name: 'Gel-X Full Set', price: '$45' }, { id: 'acrylic', name: 'Acrylic Full Set', price: '$50' }, { id: 'fill', name: 'Acrylic Fill', price: '$35' }, { id: 'gelmani', name: 'Gel Manicure', price: '$30' }, { id: 'art', name: 'Nail Art Add-on', price: 'from $10' }],
+      services: [{ id: 'gelxfill', name: 'Gel X Fill', price: '$35', removal: false }, { id: 'builderfill', name: 'Builder Gel Fill', price: '$35', removal: false }, { id: 'gelxsoak', name: 'Gel X Soak Off', price: '$10', removal: true }, { id: 'builderremoval', name: 'Builder Gel Removal', price: '$5', removal: true }],
+      lengths: [{ name: 'Mini', price: '' }, { name: 'Short', price: '' }, { name: 'Medium', price: '' }, { name: 'Long', price: '' }, { name: 'XX Long', price: '' }],
+      designs: [{ name: 'Full French Tip', price: '$10', desc: '' }, { name: 'Tier 1', price: '$10', desc: '' }, { name: 'Tier 2', price: '$15', desc: '' }, { name: 'Tier 3', price: '$20', desc: '' }],
+      squeeze: { on: true, name: 'Squeeze In', desc: 'Last-minute appointment', price: '$10' },
       seasonalThemes: true, shapes: ['Square', 'Coffin', 'Stiletto', 'Almond'],
       policies: ['Please arrive with bare nails or book a soak-off.', 'More than 10 minutes late may mean a shortened design or reschedule.', 'Please cancel at least 24 hours ahead so someone else can take the spot.'],
       updatedAt: 1 }
@@ -626,7 +721,7 @@ function api(fn){
 
 var S = {
   mode: BOOT.mode || 'client', appUrl: BOOT.appUrl || '', data: BOOT.data || null,
-  view: null, sheetDate: null, sel: { time: null, serviceIds: [] }, fresh: {},
+  view: null, sheetDate: null, sel: { time: null, svc: null, length: '', shape: '', design: '', squeeze: false, photos: [] }, fresh: {},
   lastSync: BOOT.data ? Date.now() : 0, syncing: false, online: true,
   pin: null, admin: null, adminView: null, tab: 'cal', showPast: false, draft: null, firstGrid: true
 };
@@ -752,9 +847,17 @@ function renderStatic(){
   if (s.instagram) { ig.textContent = '@' + s.instagram; ig.href = 'https://instagram.com/' + encodeURIComponent(s.instagram); ig.hidden = false; } else ig.hidden = true;
   $('#dmLine').innerHTML = 'Booked times are crossed out and update live.' + (s.instagram ? '<br>Don’t see your time? DM <a target="_blank" rel="noopener" href="https://ig.me/m/' + encodeURIComponent(s.instagram) + '">@' + esc(s.instagram) + '</a>' : '');
   var ml = $('#menuList');
-  if (s.services && s.services.length) {
+  function rows(list){ return list.map(function(x){ return '<div class="menu-row"><span class="nm">' + esc(x.name) + '</span><span class="dots"></span><span class="pr">' + esc(x.price || '') + '</span></div>'; }).join(''); }
+  function line(list){ return '<p class="menu-line">' + list.map(esc).join(' · ') + '</p>'; }
+  var groups = [], n = 0;
+  if ((s.services || []).length) groups.push(['Service', rows(s.services)]);
+  if ((s.lengths || []).length) groups.push(['Length', s.lengths.some(function(x){ return x.price; }) ? rows(s.lengths) : line(s.lengths.map(function(x){ return x.name; }))]);
+  if ((s.shapes || []).length) groups.push(['Shape', line(s.shapes)]);
+  if ((s.designs || []).length) groups.push(['Design', rows(s.designs)]);
+  if (s.squeeze && s.squeeze.on) groups.push(['Add-on', rows([{ name: (s.squeeze.name || 'Squeeze In') + (s.squeeze.desc ? ' · ' + s.squeeze.desc : ''), price: s.squeeze.price }])]);
+  if (groups.length) {
     $('#menuPanel').hidden = false;
-    ml.innerHTML = s.services.map(function(x){ return '<div class="menu-row"><span class="nm">' + esc(x.name) + '</span><span class="dots"></span><span class="pr">' + esc(x.price) + '</span></div>'; }).join('');
+    ml.innerHTML = groups.map(function(g){ n++; return '<div class="menu-grp"><div class="menu-h"><span>Step ' + n + '</span>' + esc(g[0]) + '</div>' + g[1] + '</div>'; }).join('');
   } else $('#menuPanel').hidden = true;
   $('#policyList').innerHTML = (s.policies || []).map(function(p){ return '<li><span>' + esc(p) + '</span></li>'; }).join('');
   $('#locLine').innerHTML = esc(s.location || '') + (s.locationNote ? '<br><span style="color:var(--muted)">' + esc(s.locationNote) + '</span>' : '');
@@ -782,44 +885,114 @@ function openDay(ymd, preTime){
   S.sheetDate = ymd; S.sheetMode = 'day';
   S.sel.time = preTime || null;
   var s = S.data.settings;
-  S.sel.serviceIds = S.sel.serviceIds.filter(function(id){ return (s.services || []).some(function(x){ return x.id === id; }); });
-  if (!S.sel.serviceIds.length && s.services && s.services.length === 1) S.sel.serviceIds = [s.services[0].id];
+  var svcs = s.services || [];
+  if (S.sel.svc && !svcs.some(function(x){ return x.id === S.sel.svc; })) S.sel.svc = null;
+  if (!S.sel.svc && svcs.length === 1) S.sel.svc = svcs[0].id;
+  if (S.sel.length && !(s.lengths || []).some(function(x){ return x.name === S.sel.length; })) S.sel.length = '';
+  if (S.sel.shape && (s.shapes || []).indexOf(S.sel.shape) < 0) S.sel.shape = '';
+  if (S.sel.design && !(s.designs || []).some(function(x){ return x.name === S.sel.design; })) S.sel.design = '';
+  if (!(s.squeeze && s.squeeze.on)) S.sel.squeeze = false;
   var d = new Date(dayNum(ymd) * 864e5);
   if (!S.sel.photos) S.sel.photos = [];
-  var shapes = (s.shapes || []).map(function(x){
-    var on = S.sel.shape === x;
-    return '<button type="button" class="shape' + (on ? ' on' : '') + '" data-shape="' + esc(x) + '" aria-pressed="' + on + '">' + shapeIcon(x) + '<span>' + esc(x) + '</span></button>';
-  }).join('');
-  var svc = (s.services || []).map(function(x){
-    var on = S.sel.serviceIds.indexOf(x.id) >= 0;
-    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-svc="' + esc(x.id) + '" aria-pressed="' + on + '"><span class="tick">' + (on ? '✓' : '') + '</span>' + esc(x.name) + (x.price ? ' <b>' + esc(x.price) + '</b>' : '') + '</button>';
-  }).join('');
   $('#shBody').innerHTML =
     '<div class="sh-kick">' + WDAYS[d.getUTCDay()] + '</div>' +
     '<div class="sh-title" id="shTitle">' + esc(niceDate(ymd)) + '</div>' +
     '<div class="pills" id="pills"></div>' +
     '<div class="form-wrap" id="formWrap">' +
-      '<div class="divider">Your details</div>' +
+      '<div class="divider">Build your set</div>' +
       '<form id="bookForm" autocomplete="on" novalidate>' +
-        (svc ? '<span class="field"><span class="lb">Services · tap all that apply</span></span><div class="chips" id="svcChips">' + svc + '</div>' +
-          '<div class="svc-total" id="svcTotal"><span id="svcCount">Nothing selected yet</span><b id="svcSum"></b></div>' : '') +
-        (shapes ? '<span class="field"><span class="lb">Nail shape · pick one</span></span><div class="shapes" id="shapeChips">' + shapes + '</div>' : '') +
+        '<div id="steps"></div>' +
+        '<div class="svc-total" id="svcTotal"><span id="svcCount">Estimated total</span><b id="svcSum"></b></div>' +
+        '<div class="divider">Your details</div>' +
         '<label class="field"><span class="lb">Full name</span><input id="bName" name="name" autocomplete="name" maxlength="60" required></label>' +
         '<label class="field"><span class="lb">Instagram handle</span><input id="bIg" name="ig" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@yourhandle" maxlength="40" required></label>' +
         '<span class="field"><span class="lb">Inspo photos · up to 3 (optional)</span></span>' +
         '<div class="inspo" id="inspoBox"></div>' +
         '<p class="inspo-hint">Screenshots from Instagram or Pinterest are perfect.</p>' +
-        '<label class="field"><span class="lb">Notes · length, colors, details</span><textarea id="bNotes" maxlength="400" rows="2"></textarea></label>' +
+        '<label class="field"><span class="lb">Notes · colors, details (optional)</span><textarea id="bNotes" maxlength="400" rows="2"></textarea></label>' +
         '<input class="hp" id="bWeb" tabindex="-1" autocomplete="off" aria-hidden="true">' +
         '<button class="btn dark block" type="submit" id="bookBtn">Reserve</button>' +
-        '<p class="fine">You’ll get a booking code to look up or cancel your appointment.</p>' +
+        '<p class="fine">You’ll get a booking code and the address to look up or cancel your appointment.</p>' +
       '</form>' +
     '</div>';
   renderDayPills();
+  renderSteps();
   updateTotal(false);
   renderPhotos();
   openSheet();
   restoreDraft();
+}
+/* ---------- booking steps: one pick per step ---------- */
+function curSvc(){ var s = S.data.settings; return (s.services || []).filter(function(x){ return x.id === S.sel.svc; })[0] || null; }
+function lengthSkipped(){ var v = curSvc(); return !!(v && v.removal); }
+function findOpt(list, name){ return (list || []).filter(function(x){ return x.name === name; })[0] || null; }
+/** The steps the client must still fill, in order: [{key, n, label}] */
+function stepList(){
+  var s = S.data.settings, out = [], n = 0;
+  if ((s.services || []).length) out.push({ key: 'svc', n: ++n, title: 'Service', need: 'choose your service', done: !!curSvc() });
+  if ((s.lengths || []).length) out.push({ key: 'len', n: ++n, title: 'Length', need: 'choose your length', done: lengthSkipped() || !!findOpt(s.lengths, S.sel.length), skipped: lengthSkipped() });
+  if ((s.shapes || []).length) out.push({ key: 'shape', n: ++n, title: 'Nail shape', need: 'choose your nail shape', done: (s.shapes || []).indexOf(S.sel.shape) >= 0 });
+  if ((s.designs || []).length) out.push({ key: 'design', n: ++n, title: 'Design', need: 'choose your design', done: !!findOpt(s.designs, S.sel.design) });
+  if (s.squeeze && s.squeeze.on) out.push({ key: 'sq', n: ++n, title: 'Add-on', optional: true, done: true });
+  return out;
+}
+function lengthIcon(i, total){
+  var h = 11 + Math.round(i * (21 / Math.max(1, total - 1))), top = 33 - h;
+  return '<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M6 33V' + (top + 5) + 'Q6 ' + top + ' 12 ' + top + 'Q18 ' + top + ' 18 ' + (top + 5) + 'V33z"/><path class="cut" d="M6 30.5Q12 27.5 18 30.5"/></svg>';
+}
+function renderSteps(){
+  var box = $('#steps'); if (!box) return;
+  var s = S.data.settings, html = '';
+  stepList().forEach(function(st){
+    var body = '', tag = st.optional ? 'Optional' : 'Pick one';
+    if (st.key === 'svc') {
+      body = '<div class="opts two">' + s.services.map(function(x){
+        var on = S.sel.svc === x.id;
+        return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-step="svc" data-v="' + esc(x.id) + '" aria-pressed="' + on + '"><span class="o-nm">' + esc(x.name) + '</span>' + (x.price ? '<span class="o-pr">' + esc(x.price) + '</span>' : '') + '</button>';
+      }).join('') + '</div>';
+    } else if (st.key === 'len') {
+      body = st.skipped ? '<p class="skip-msg">Not needed for a removal. Skip to the next step.</p>' :
+        '<div class="opts lens">' + s.lengths.map(function(x, i){
+          var on = S.sel.length === x.name;
+          return '<button type="button" class="opt len' + (on ? ' on' : '') + '" data-step="len" data-v="' + esc(x.name) + '" aria-pressed="' + on + '">' + lengthIcon(i, s.lengths.length) + '<span class="o-nm">' + esc(x.name) + '</span>' + (x.price ? '<span class="o-pr">' + esc(x.price) + '</span>' : '') + '</button>';
+        }).join('') + '</div>';
+      if (st.skipped) tag = 'Skipped';
+    } else if (st.key === 'shape') {
+      body = '<div class="shapes" id="shapeChips">' + s.shapes.map(function(x){
+        var on = S.sel.shape === x;
+        return '<button type="button" class="shape' + (on ? ' on' : '') + '" data-step="shape" data-v="' + esc(x) + '" aria-pressed="' + on + '">' + shapeIcon(x) + '<span>' + esc(x) + '</span></button>';
+      }).join('') + '</div>';
+    } else if (st.key === 'design') {
+      body = '<div class="opts two">' + s.designs.map(function(x){
+        var on = S.sel.design === x.name;
+        return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-step="design" data-v="' + esc(x.name) + '" aria-pressed="' + on + '"><span class="o-nm">' + esc(x.name) + '</span>' + (x.desc ? '<span class="o-sub">' + esc(x.desc) + '</span>' : '') + (x.price ? '<span class="o-pr">' + esc(x.price) + '</span>' : '') + '</button>';
+      }).join('') + '</div>';
+    } else if (st.key === 'sq') {
+      var q = s.squeeze, on = !!S.sel.squeeze;
+      body = '<button type="button" class="sq-tog' + (on ? ' on' : '') + '" data-step="sq" role="switch" aria-checked="' + on + '"><span class="sw"><i></i></span><span class="sq-txt"><b>' + esc(q.name || 'Squeeze In') + '</b>' + (q.desc ? '<small>' + esc(q.desc) + '</small>' : '') + '</span>' + (q.price ? '<span class="o-pr">+' + esc(String(q.price).replace(/^\+/, '')) + '</span>' : '') + '</button>';
+    }
+    html += '<section class="step' + (st.done && !st.optional ? ' ok' : '') + (st.skipped ? ' skipped' : '') + '" data-stepbox="' + st.key + '">' +
+      '<div class="step-h"><span class="step-n">' + (st.done && !st.optional && !st.skipped ? '<svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg>' : st.n) + '</span>' +
+      '<span class="step-l"><b>Step ' + st.n + ' · ' + tag + '</b><span class="step-t">' + esc(st.title) + '</span></span></div>' + body + '</section>';
+  });
+  box.innerHTML = html;
+}
+function pickStep(key, v){
+  var before = stepList().filter(function(x){ return x.key === key; })[0];
+  var wasDone = before && before.done && !before.optional;
+  if (key === 'svc') S.sel.svc = v;
+  else if (key === 'len') S.sel.length = v;
+  else if (key === 'shape') S.sel.shape = v;
+  else if (key === 'design') S.sel.design = v;
+  else if (key === 'sq') S.sel.squeeze = !S.sel.squeeze;
+  renderSteps();
+  updateTotal(true);
+  var bx = $('[data-stepbox="' + key + '"]'); if (bx) bx.classList.remove('need');
+  if (!wasDone && key !== 'sq') {
+    var next = stepList().filter(function(x){ return !x.done; })[0];
+    var el = next ? $('[data-stepbox="' + next.key + '"]') : $('#bName');
+    if (el) setTimeout(function(){ el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 120);
+  }
 }
 function shapeIcon(name){
   var paths = {
@@ -879,13 +1052,18 @@ function priceTotal(list){
   return (from ? 'from ' : '') + '$' + (t % 1 ? t.toFixed(2) : String(t));
 }
 function selectedServices(){
-  var all = S.data.settings.services || [];
-  return S.sel.serviceIds.map(function(id){ return all.filter(function(x){ return x.id === id; })[0]; }).filter(Boolean);
+  var s = S.data.settings, out = [], v = curSvc();
+  if (v) out.push({ name: v.name, price: v.price });
+  if (!lengthSkipped()) { var l = findOpt(s.lengths, S.sel.length); if (l) out.push({ name: l.name, price: l.price }); }
+  var d = findOpt(s.designs, S.sel.design); if (d) out.push({ name: d.name, price: d.price });
+  if (S.sel.squeeze && s.squeeze && s.squeeze.on) out.push({ name: s.squeeze.name || 'Squeeze In', price: s.squeeze.price });
+  return out.filter(function(x){ return String(x.price || '').trim(); });
 }
 function updateTotal(bump){
   var box = $('#svcTotal'); if (!box) return;
   var list = selectedServices();
-  $('#svcCount').textContent = list.length ? list.length + (list.length === 1 ? ' service' : ' services') + ' · estimated total' : 'Nothing selected yet';
+  box.hidden = !list.length;
+  $('#svcCount').innerHTML = 'Estimated total<small>' + list.map(function(x){ return esc(x.name) + ' ' + esc(x.price); }).join(' + ') + '</small>';
   $('#svcSum').textContent = priceTotal(list);
   if (bump) { box.classList.remove('bump'); void box.offsetWidth; box.classList.add('bump'); }
 }
@@ -926,39 +1104,34 @@ function restoreDraft(){
 
 function onSheetClick(e){
   var p = e.target.closest('[data-pick]');
-  if (p && !p.disabled) { S.sel.time = p.getAttribute('data-pick'); renderDayPills(); setTimeout(function(){ var f = $('#svcChips') || $('#bName'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 250); return; }
-  var sh = e.target.closest('[data-shape]');
-  if (sh) {
-    var v = sh.getAttribute('data-shape');
-    S.sel.shape = S.sel.shape === v ? '' : v;
-    $$('#shapeChips .shape').forEach(function(x){ var on = x.getAttribute('data-shape') === S.sel.shape; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+  if (p && !p.disabled) {
+    S.sel.time = p.getAttribute('data-pick'); renderDayPills();
+    setTimeout(function(){ var first = stepList().filter(function(x){ return !x.done; })[0]; var f = (first && $('[data-stepbox="' + first.key + '"]')) || $('#bName'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
     return;
   }
+  var st = e.target.closest('[data-step]');
+  if (st) { pickStep(st.getAttribute('data-step'), st.getAttribute('data-v')); return; }
   var rm = e.target.closest('[data-rmph]');
   if (rm) { e.preventDefault(); S.sel.photos.splice(+rm.getAttribute('data-rmph'), 1); renderPhotos(); return; }
-  var c = e.target.closest('[data-svc]');
-  if (c) {
-    var id = c.getAttribute('data-svc'), i = S.sel.serviceIds.indexOf(id);
-    if (i >= 0) S.sel.serviceIds.splice(i, 1); else S.sel.serviceIds.push(id);
-    var on = i < 0;
-    c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); c.querySelector('.tick').textContent = on ? '✓' : '';
-    updateTotal(true);
-    return;
-  }
 }
-
 async function submitBooking(e){
   e.preventDefault();
   var s = S.data.settings;
   var name = $('#bName').value.trim(), ig = cleanIg($('#bIg').value);
   if (!S.sel.time) return toast('Pick a time first.');
-  if (s.services && s.services.length && !S.sel.serviceIds.length) { toast('Choose at least one service.'); $('#svcChips').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  var missing = stepList().filter(function(x){ return !x.done; })[0];
+  if (missing) {
+    var bx = $('[data-stepbox="' + missing.key + '"]');
+    if (bx) { bx.classList.remove('need'); void bx.offsetWidth; bx.classList.add('need'); bx.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    return toast('Step ' + missing.n + ': ' + missing.need + '.');
+  }
   if (name.length < 2) { $('#bName').focus(); return toast('Please add your name.'); }
   if (!/^[a-z0-9._]{1,30}$/.test(ig)) { $('#bIg').focus(); return toast('Please add your Instagram handle.'); }
   saveDraft();
   if (S.sel.photos.indexOf('busy') >= 0) return toast('One sec, your photos are still loading.');
   var btn = $('#bookBtn'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> ' + (S.sel.photos.length ? 'Sending photos & reserving' : 'Reserving');
-  var payload = { date: S.sheetDate, time: S.sel.time, serviceIds: S.sel.serviceIds.slice(), name: name,
+  var payload = { form: 5, date: S.sheetDate, time: S.sel.time, serviceIds: S.sel.svc ? [S.sel.svc] : [], name: name,
+    length: lengthSkipped() ? '' : (S.sel.length || ''), design: S.sel.design || '', squeeze: !!S.sel.squeeze,
     instagram: ig, notes: $('#bNotes').value.trim(), website: $('#bWeb').value, shape: S.sel.shape || '',
     photos: S.sel.photos.map(function(d){ return { type: 'image/jpeg', data: d.split(',')[1] }; }) };
   try {
@@ -967,9 +1140,10 @@ async function submitBooking(e){
       btn.disabled = false; renderDayPills();
       toast((res && res.error) || 'Could not book. Please try again.');
       if (res && res.code === 'TAKEN') refresh(true);
+      if (res && res.code === 'STALE') setTimeout(function(){ location.replace(location.pathname + '?v=' + Date.now() + (S.mode === 'admin' ? '&admin=1' : '')); }, 2600);
       return;
     }
-    S.sheetMode = 'done'; S.sel.time = null; S.sel.shape = ''; S.sel.photos = [];
+    S.sheetMode = 'done'; S.sel = { time: null, svc: null, length: '', shape: '', design: '', squeeze: false, photos: [] };
     S.data.booked.push({ date: res.booking.date, time: res.booking.time });
     S.fresh[res.booking.date + ' ' + res.booking.time] = true;
     showConfirm(res.booking);
@@ -982,6 +1156,14 @@ async function submitBooking(e){
   }
 }
 
+function bookingRows(b){
+  return (b.location ? '<div class="r where"><span>Where</span><b>' + esc(b.location) + '</b></div>' : '') +
+    (b.service ? '<div class="r"><span>Service</span><b>' + esc(b.service) + '</b></div>' : '') +
+    (b.length ? '<div class="r"><span>Length</span><b>' + esc(b.length) + '</b></div>' : '') +
+    (b.shape ? '<div class="r"><span>Shape</span><b>' + esc(b.shape) + '</b></div>' : '') +
+    (b.design ? '<div class="r"><span>Design</span><b>' + esc(b.design) + '</b></div>' : '') +
+    (b.squeeze ? '<div class="r"><span>Add-on</span><b>' + esc((S.data.settings.squeeze && S.data.settings.squeeze.name) || 'Squeeze In') + '</b></div>' : '');
+}
 function showConfirm(b){
   S.sheetMode = 'done';
   var s = S.data.settings;
@@ -993,16 +1175,15 @@ function showConfirm(b){
       '<div class="sh-kick" style="margin-top:10px">See you soon, ' + esc(b.client.split(' ')[0]) + '</div>' +
       '<div class="ticket">' +
         '<div class="r"><span>When</span><b>' + esc(shortDate(b.date)) + ' · ' + lab(b.time) + '</b></div>' +
-        (b.service ? '<div class="r"><span>Service</span><b style="text-align:right">' + esc(b.service) + '</b></div>' : '') +
+        bookingRows(b) +
         (b.price ? '<div class="r"><span>Est. total</span><b>' + esc(b.price) + '</b></div>' : '') +
-        (b.shape ? '<div class="r"><span>Shape</span><b>' + esc(b.shape) + '</b></div>' : '') +
         (b.photosSent ? '<div class="r"><span>Inspo</span><b>' + (b.photosSaved === b.photosSent ? b.photosSaved + (b.photosSaved === 1 ? ' photo sent' : ' photos sent') : 'Please DM your inspo pics') + '</b></div>' : '') +
         '<div class="r"><span>Code</span><span class="code">' + esc(b.code) + '</span></div>' +
       '</div>' +
       '<div class="stack">' +
         '<a class="btn dark block" target="_blank" rel="noopener" href="' + esc(gcal) + '">Add to my calendar</a>' +
       '</div>' +
-      '<p class="fine">Screenshot this. Your code + Instagram lets you look up or cancel at the bottom of this page.' + (s.locationNote ? ' ' + esc(s.locationNote) : '') + '</p>' +
+      '<p class="fine">Screenshot this. Your code + Instagram lets you look up or cancel at the bottom of this page.</p>' +
       '<button class="btn block" style="margin-top:6px" id="doneBtn">Done</button>' +
     '</div>';
   $('#sheet').scrollTop = 0;
@@ -1013,12 +1194,12 @@ function gcalLink(s, b){
   var endDay = b.date;
   if (endMin >= 1440) { endMin -= 1440; endDay = ymdOf(dayNum(b.date) + 1); }
   var en = endDay.replace(/-/g, '') + 'T' + pad(Math.floor(endMin / 60)) + pad(endMin % 60) + '00';
+  var details = [b.service, b.length, b.shape, b.design, b.squeeze ? ((s.squeeze && s.squeeze.name) || 'Squeeze In') : ''].filter(Boolean).join(' · ');
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Nails · ' + s.businessName) +
     '&dates=' + st + '/' + en + '&ctz=' + encodeURIComponent(s.timezone) +
-    '&details=' + encodeURIComponent((b.service ? b.service + '\n' : '') + 'Booking code: ' + b.code) +
-    '&location=' + encodeURIComponent(s.location || '');
+    '&details=' + encodeURIComponent((details ? details + '\n' : '') + 'Booking code: ' + b.code) +
+    '&location=' + encodeURIComponent(b.location || s.location || '');
 }
-
 /* ---------- find / cancel ---------- */
 async function findBooking(e){
   e.preventDefault();
@@ -1031,7 +1212,8 @@ async function findBooking(e){
     var b = r.booking;
     out.innerHTML = '<div class="ticket" style="margin-top:20px">' +
       '<div class="r"><span>When</span><b>' + esc(shortDate(b.date)) + ' · ' + lab(b.time) + '</b></div>' +
-      (b.service ? '<div class="r"><span>Service</span><b>' + esc(b.service) + '</b></div>' : '') +
+      bookingRows(b) +
+      (b.price ? '<div class="r"><span>Est. total</span><b>' + esc(b.price) + '</b></div>' : '') +
       '<div class="r"><span>Status</span><b>' + esc(b.status) + '</b></div></div>' +
       (r.canCancel ? '<button class="btn line block" id="cancelBtn">Cancel this appointment</button>' :
         (b.status === 'Confirmed' ? '<p class="note">Inside the ' + esc(S.data.settings.cancelHours) + '-hour window. DM @' + esc(S.data.settings.instagram) + ' to make changes.</p>' : ''));
@@ -1121,9 +1303,26 @@ function renderAdmin(){
   for (var i = 0; i < 14; i++) { var y = ymdOf(tn + i); timesFor(ctx, y).forEach(function(t){ if (slotState(ctx, y, t) === 'open') open++; }); }
   $('#stOpen').textContent = open;
   $('#stOpen').nextElementSibling.textContent = 'Open · 14 days';
-  renderApptList();
-  if (sheetOpen() && S.sheetMode === 'admin-day') openAdminDay(S.sheetDate, true);
+  if (!$('#apptList').contains(document.activeElement) || !document.activeElement.hasAttribute('data-earn-in')) renderApptList();
+  renderMoney();
+  if (sheetOpen() && S.sheetMode === 'admin-day' && !($('#sheet').contains(document.activeElement) && document.activeElement.hasAttribute('data-earn-in'))) openAdminDay(S.sheetDate, true);
   if (S.tab === 'set' && !$('#setPanel').innerHTML) renderSettings();
+}
+function money(n){ n = Math.round(Number(n || 0) * 100) / 100; return '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+function apptStarted(b){ var now = adminCtx().now; return dayNum(b.date) * 1440 + toMin(b.time) <= dayNum(now.date) * 1440 + now.min; }
+function canLogEarned(b){ return b.status === 'Completed' || (b.status === 'Confirmed' && apptStarted(b)); }
+function earnBox(b){
+  if (!canLogEarned(b)) return '';
+  var has = b.earned !== '' && b.earned != null;
+  if (has) return '<div class="earn logged"><span>Made <b>' + money(b.earned) + '</b></span><button type="button" class="linkish" data-earn-edit="' + b.id + '">Edit</button></div>';
+  return earnInput(b);
+}
+function earnInput(b){
+  return '<div class="earn" data-earn-row="' + b.id + '"><span class="lb2">How much did you make?</span><span class="earn-in"><i>$</i><input inputmode="decimal" placeholder="0" maxlength="9" data-earn-in="' + b.id + '" value="' + esc(b.earned || '') + '" aria-label="Amount made"></span><button type="button" class="btn dark sm" data-earn-save="' + b.id + '">Save</button></div>';
+}
+function apptDetails(b){
+  var sq = S.admin && S.admin.settings.squeeze;
+  return [b.length, b.shape, b.design, b.squeeze ? ((sq && sq.name) || 'Squeeze In') : ''].filter(Boolean).map(esc).join(' · ');
 }
 function apptCard(b, withDate){
   var tel = String(b.phone || '').replace(/[^\d+]/g, '');
@@ -1131,17 +1330,19 @@ function apptCard(b, withDate){
   var acts = '';
   if (b.status === 'Confirmed') acts = '<button class="btn line sm" data-st="Completed" data-id="' + b.id + '">Done</button><button class="btn line sm" data-st="No-show" data-id="' + b.id + '">No-show</button><button class="btn line sm" data-st="Cancelled" data-id="' + b.id + '">Cancel</button>';
   else acts = '<button class="btn line sm" data-st="Confirmed" data-id="' + b.id + '">Restore</button>';
+  var det = apptDetails(b);
   return '<div class="appt' + (dim ? ' dim' : '') + '">' +
     '<div class="h"><span class="tm">' + (withDate ? esc(shortDate(b.date)) + ' · ' : '') + lab(b.time) + '</span><span class="badge ' + esc(b.status) + '">' + esc(b.status) + '</span></div>' +
     '<div class="nm">' + esc(b.client) + (b.service ? ' · <span style="font-weight:400">' + esc(b.service) + (b.price ? ' (' + esc(b.price) + ')' : '') + '</span>' : '') + '</div>' +
     '<div class="meta">' +
+      (det ? '<span class="det">' + det + '</span><br>' : '') +
       (b.phone ? '<a href="tel:' + esc(tel) + '">' + esc(b.phone) + '</a> · <a href="sms:' + esc(tel) + '">Text</a>' : '') +
-      (b.instagram ? ' · <a target="_blank" rel="noopener" href="https://instagram.com/' + encodeURIComponent(b.instagram) + '">@' + esc(b.instagram) + '</a>' : '') +
-      (b.shape ? '<br>Shape: <b>' + esc(b.shape) + '</b>' : '') +
+      (b.instagram ? (b.phone ? ' · ' : '') + '<a target="_blank" rel="noopener" href="https://instagram.com/' + encodeURIComponent(b.instagram) + '">@' + esc(b.instagram) + '</a>' : '') +
       (b.inspo ? '<br>Inspo: ' + String(b.inspo).split(/\s+/).filter(function(u){ return /^https:\/\/(drive|docs)\.google\.com\//.test(u); }).map(function(u, i){ return '<a target="_blank" rel="noopener" href="' + esc(u) + '">Photo ' + (i + 1) + '</a>'; }).join(' · ') : '') +
       (b.notes ? '<br>“' + esc(b.notes) + '”' : '') +
       '<br><span style="color:var(--muted)">Code ' + esc(b.code) + ' · via ' + esc(b.source || 'Website') + '</span>' +
     '</div>' +
+    (dim ? '' : earnBox(b)) +
     '<div class="acts">' + acts + '</div></div>';
 }
 function renderApptList(){
@@ -1157,7 +1358,61 @@ function renderApptList(){
   });
   $('#apptList').innerHTML = html;
 }
-
+function renderMoney(){
+  var box = $('#moneyPanel'); if (!box || !S.admin) return;
+  if (box.contains(document.activeElement) && document.activeElement.hasAttribute('data-earn-in')) return; // don't wipe what she's typing
+  var a = S.admin, e = a.earnings || { total: 0, count: 0, month: 0, monthCount: 0, week: 0, weekCount: 0, year: 0, unlogged: 0, avg: 0 };
+  var now = adminCtx().now, monthName = MONTHS[+now.date.slice(5, 7) - 1];
+  var past = a.bookings.filter(function(b){ return canLogEarned(b); }).sort(function(x, y){ return (y.date + y.time).localeCompare(x.date + x.time); });
+  var need = past.filter(function(b){ return b.earned === '' || b.earned == null; });
+  var done = past.filter(function(b){ return !(b.earned === '' || b.earned == null); });
+  function row(b){
+    var has = !(b.earned === '' || b.earned == null);
+    return '<div class="m-row' + (has ? '' : ' need') + '"><div class="m-who"><b>' + esc(b.client) + '</b><span>' + esc(shortDate(b.date)) + ' · ' + lab(b.time) + (b.service ? ' · ' + esc(b.service) : '') + (b.price ? ' · est. ' + esc(b.price) : '') + '</span></div>' +
+      (has ? '<div class="m-amt"><b>' + money(b.earned) + '</b><button type="button" class="linkish" data-earn-edit="' + b.id + '">Edit</button></div>' : earnInput(b)) + '</div>';
+  }
+  box.innerHTML =
+    '<div class="m-hero"><span class="p-kick">Total earned · all time</span><b class="m-big">' + money(e.total) + '</b>' +
+      '<span class="m-sub">' + e.count + (e.count === 1 ? ' appointment' : ' appointments') + ' logged' + (e.count ? ' · avg ' + money(e.avg) : '') + '</span></div>' +
+    '<div class="m-tiles"><div><b>' + money(e.week) + '</b><span>This week</span></div><div><b>' + money(e.month) + '</b><span>' + esc(monthName) + '</span></div><div><b>' + money(e.year) + '</b><span>' + esc(now.date.slice(0, 4)) + '</span></div></div>' +
+    '<div class="sec">Needs an amount' + (need.length ? ' <span class="m-count">' + need.length + '</span>' : '') + '</div>' +
+    (need.length ? '<p class="fine" style="text-align:left;margin:0 0 10px">After each appointment, type what the client actually paid you (tips too, if you want) and tap Save.</p>' + need.map(row).join('') : '<p class="note" style="margin-top:0">All caught up. Every finished appointment has an amount.</p>') +
+    (e.unlogged > need.length ? '<p class="fine" style="text-align:left">' + (e.unlogged - need.length) + ' older appointment(s) without an amount are only in the Google Sheet (Earned column).</p>' : '') +
+    '<div class="sec">Logged</div>' +
+    (done.length ? done.map(row).join('') : '<p class="note" style="margin-top:0">Nothing logged yet.</p>') +
+    '<p class="fine">Totals count every appointment ever logged. The lists show the last 60 days.</p>';
+}
+async function saveEarned(id, btn){
+  var inp = $('[data-earn-in="' + id + '"]'); if (!inp) return;
+  var v = inp.value.replace(/[$,\s]/g, '');
+  if (v !== '' && !/^\d+(\.\d{1,2})?$/.test(v)) { inp.focus(); return toast('Type an amount like 45 or 45.50'); }
+  if (v === '') { inp.focus(); return toast('Type how much you made first.'); }
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+  var r = await aapi('adminSetEarned', id, v).catch(function(err){ return { ok: false, error: err.message || 'Connection problem.' }; });
+  if (!r.ok) { btn.disabled = false; btn.textContent = 'Save'; toast(r.error); return; }
+  inp.blur();
+  gotAdmin(r); toast('Saved ' + money(v) + '. Total: ' + money(r.earnings.total));
+}
+function onEarnClick(e){
+  var b = e.target.closest('[data-earn-save]');
+  if (b) { saveEarned(b.getAttribute('data-earn-save'), b); return true; }
+  b = e.target.closest('[data-earn-edit]');
+  if (b) {
+    var id = b.getAttribute('data-earn-edit'), bk = S.admin.bookings.filter(function(x){ return x.id === id; })[0];
+    var holder = b.closest('.earn, .m-amt'); if (!bk || !holder) return true;
+    holder.outerHTML = earnInput(bk);
+    var inp = $('[data-earn-in="' + id + '"]'); if (inp) { inp.focus(); inp.select(); }
+    return true;
+  }
+  return false;
+}
+function onEarnKey(e){
+  if (e.key === 'Enter' && e.target.hasAttribute && e.target.hasAttribute('data-earn-in')) {
+    e.preventDefault();
+    var id = e.target.getAttribute('data-earn-in'), btn = $('[data-earn-save="' + id + '"]');
+    if (btn) saveEarned(id, btn);
+  }
+}
 function openAdminDay(ymd, keep){
   S.sheetDate = ymd; S.sheetMode = 'admin-day';
   var a = S.admin, ctx = adminCtx();
@@ -1202,8 +1457,13 @@ function openAddBooking(ymd, time){
       '<label class="field"><span class="lb">Client name</span><input id="aN" maxlength="60" required></label>' +
       '<div class="row2"><label class="field"><span class="lb">Phone</span><input id="aP" type="tel" maxlength="25"></label>' +
       '<label class="field"><span class="lb">Instagram</span><input id="aI" maxlength="40" autocapitalize="none"></label></div>' +
-      (s.services.length ? '<label class="field"><span class="lb">Service</span><select id="aS"><option value="">—</option>' + s.services.map(function(x){ return '<option value="' + esc(x.id) + '">' + esc(x.name) + ' · ' + esc(x.price) + '</option>'; }).join('') + '</select></label>' : '') +
+      (s.services.length ? '<label class="field"><span class="lb">Service</span><select id="aS"><option value="">—</option>' + s.services.map(function(x){ return '<option value="' + esc(x.id) + '">' + esc(x.name) + (x.price ? ' · ' + esc(x.price) : '') + '</option>'; }).join('') + '</select></label>' : '') +
+      '<div class="row2">' +
+      ((s.lengths || []).length ? '<label class="field"><span class="lb">Length</span><select id="aL"><option value="">—</option>' + s.lengths.map(function(x){ return '<option>' + esc(x.name) + '</option>'; }).join('') + '</select></label>' : '') +
       ((s.shapes || []).length ? '<label class="field"><span class="lb">Nail shape</span><select id="aSh"><option value="">—</option>' + s.shapes.map(function(x){ return '<option>' + esc(x) + '</option>'; }).join('') + '</select></label>' : '') +
+      '</div>' +
+      ((s.designs || []).length ? '<label class="field"><span class="lb">Design</span><select id="aDe"><option value="">—</option>' + s.designs.map(function(x){ return '<option>' + esc(x.name) + '</option>'; }).join('') + '</select></label>' : '') +
+      (s.squeeze && s.squeeze.on ? '<label class="chk"><input type="checkbox" id="aSq"> ' + esc(s.squeeze.name || 'Squeeze In') + '</label>' : '') +
       '<label class="field"><span class="lb">Notes</span><input id="aNo" maxlength="400"></label>' +
       '<button class="btn dark block" type="submit" id="aSave">Save booking</button>' +
       '<p class="fine">Adds it to the calendar and crosses the time out for everyone instantly.</p>' +
@@ -1213,7 +1473,7 @@ function openAddBooking(ymd, time){
 async function saveAddBooking(e){
   e.preventDefault();
   var btn = $('#aSave'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
-  var p = { date: $('#aD').value, time: $('#aT').value, name: $('#aN').value, phone: $('#aP').value, instagram: $('#aI').value, serviceIds: $('#aS') && $('#aS').value ? [$('#aS').value] : [], shape: $('#aSh') ? $('#aSh').value : '', notes: $('#aNo').value };
+  var p = { date: $('#aD').value, time: $('#aT').value, name: $('#aN').value, phone: $('#aP').value, instagram: $('#aI').value, serviceIds: $('#aS') && $('#aS').value ? [$('#aS').value] : [], shape: $('#aSh') ? $('#aSh').value : '', length: $('#aL') ? $('#aL').value : '', design: $('#aDe') ? $('#aDe').value : '', squeeze: !!($('#aSq') && $('#aSq').checked), notes: $('#aNo').value };
   var r = await aapi('adminAddBooking', p).catch(function(err){ return { ok: false, error: err.message || 'Connection problem.' }; });
   if (!r.ok) { btn.disabled = false; btn.textContent = 'Save booking'; toast(r.error); return; }
   S.fresh[p.date + ' ' + p.time] = true;
@@ -1234,13 +1494,36 @@ function renderSettings(){
   var svc = s.services.map(function(x, i){
     return '<div class="svc-row"><label class="field"><span class="lb">Service</span><input data-sv="' + i + '|name" value="' + esc(x.name) + '" maxlength="60"></label>' +
       '<label class="field"><span class="lb">Price</span><input data-sv="' + i + '|price" value="' + esc(x.price) + '" maxlength="20"></label>' +
-      '<button type="button" class="rm" data-svrm="' + i + '" aria-label="Remove service">×</button></div>';
+      '<button type="button" class="rm" data-svrm="' + i + '" aria-label="Remove service">×</button></div>' +
+      '<label class="chk sm"><input type="checkbox" data-svr="' + i + '"' + (x.removal ? ' checked' : '') + '> Removal only (skips the length step)</label>';
   }).join('');
+  function optRows(key, label, withDesc){
+    return (s[key] || []).map(function(x, i){
+      return '<div class="svc-row"><label class="field"><span class="lb">' + label + '</span><input data-op="' + key + '|' + i + '|name" value="' + esc(x.name) + '" maxlength="30"></label>' +
+        '<label class="field"><span class="lb">Price</span><input data-op="' + key + '|' + i + '|price" value="' + esc(x.price) + '" maxlength="20" placeholder="none"></label>' +
+        '<button type="button" class="rm" data-oprm="' + key + '|' + i + '" aria-label="Remove">×</button></div>' +
+        (withDesc ? '<label class="field desc"><input data-op="' + key + '|' + i + '|desc" value="' + esc(x.desc || '') + '" maxlength="80" placeholder="What’s included (optional)"></label>' : '');
+    }).join('') + '<button type="button" class="btn line sm" data-opadd="' + key + '">+ Add ' + label.toLowerCase() + '</button>';
+  }
+  var shp = (s.shapes || []).map(function(x, i){
+    return '<span class="tchip">' + esc(x) + '<button type="button" data-shprm="' + i + '" aria-label="Remove ' + esc(x) + '">×</button></span>';
+  }).join('') + '<span class="addt"><input id="shpNew" maxlength="20" placeholder="New shape" style="max-width:130px"><button type="button" id="shpAdd" aria-label="Add shape">+</button></span>';
+  var sq = s.squeeze || { on: false, name: 'Squeeze In', desc: '', price: '' };
   function f(k, label, type, extra){ return '<label class="field"><span class="lb">' + label + '</span><input data-k="' + k + '" type="' + (type || 'text') + '" value="' + esc(s[k]) + '"' + (extra || '') + '></label>'; }
   $('#setPanel').innerHTML =
     '<div class="sec">Weekly times</div><p class="fine" style="text-align:left;margin:0 0 6px">These repeat every week. Change a single date from the Calendar tab.</p>' + wk +
-    '<div class="sec">Services</div>' + svc + '<button type="button" class="btn line sm" id="svAdd">+ Add service</button>' +
-    '<div class="sec">Business</div>' + f('businessName', 'Business name') + f('subtitle', 'Calendar subtitle') + f('instagram', 'Instagram handle') + f('location', 'Location') + f('locationNote', 'Location note') +
+    '<div class="sec">Booking steps</div><p class="fine" style="text-align:left;margin:0 0 6px">Clients pick one option in each step. Leave a price blank to not show one. The estimated total adds up every price they pick.</p>' +
+    '<div class="sub-sec"><b>Step 1</b> · Service</div>' + svc + '<button type="button" class="btn line sm" id="svAdd">+ Add service</button>' +
+    '<div class="sub-sec"><b>Step 2</b> · Length</div>' + optRows('lengths', 'Length', false) +
+    '<div class="sub-sec"><b>Step 3</b> · Nail shape</div><div class="tchips" style="margin-bottom:6px">' + shp + '</div>' +
+    '<div class="sub-sec"><b>Step 4</b> · Design</div>' + optRows('designs', 'Design', true) +
+    '<div class="sub-sec"><b>Step 5</b> · Add-on (optional for clients)</div>' +
+    '<label class="chk"><input type="checkbox" data-sq="on"' + (sq.on ? ' checked' : '') + '> Offer this add-on</label>' +
+    '<div class="svc-row" style="grid-template-columns:1fr 92px"><label class="field"><span class="lb">Name</span><input data-sq="name" value="' + esc(sq.name) + '" maxlength="30"></label>' +
+    '<label class="field"><span class="lb">Price</span><input data-sq="price" value="' + esc(sq.price) + '" maxlength="20"></label></div>' +
+    '<label class="field desc"><input data-sq="desc" value="' + esc(sq.desc || '') + '" maxlength="80" placeholder="Short description (optional)"></label>' +
+    '<div class="sec">Business</div>' + f('businessName', 'Business name') + f('subtitle', 'Calendar subtitle') + f('instagram', 'Instagram handle') +
+    f('appointmentLocation', 'Appointment address · shown only after booking') + f('location', 'Area shown on the public page') + f('locationNote', 'Location note') +
     '<div class="sec">Policies</div><label class="field"><span class="lb">One per line</span><textarea id="polText" rows="5">' + esc((s.policies || []).join('\n')) + '</textarea></label>' +
     '<div class="sec">Booking rules</div><div class="row2">' + f('minNoticeHours', 'Min notice (hours)', 'number', ' min="0"') + f('maxDaysOut', 'Book up to (days out)', 'number', ' min="7"') + '</div>' +
     '<div class="row2">' + f('cancelHours', 'Online cancel cutoff (hrs)', 'number', ' min="0"') + f('appointmentMinutes', 'Appt length (min)', 'number', ' min="15"') + '</div>' +
@@ -1259,6 +1542,9 @@ function onSettingsInput(e){
   var t = e.target;
   if (t.hasAttribute('data-k')) { var k = t.getAttribute('data-k'); S.draft[k] = t.type === 'checkbox' ? t.checked : t.value; }
   if (t.hasAttribute('data-sv')) { var p = t.getAttribute('data-sv').split('|'); S.draft.services[+p[0]][p[1]] = t.value; }
+  if (t.hasAttribute('data-svr')) S.draft.services[+t.getAttribute('data-svr')].removal = t.checked;
+  if (t.hasAttribute('data-op')) { var o = t.getAttribute('data-op').split('|'); S.draft[o[0]][+o[1]][o[2]] = t.value; }
+  if (t.hasAttribute('data-sq')) { var k2 = t.getAttribute('data-sq'); S.draft.squeeze = S.draft.squeeze || { on: false, name: 'Squeeze In', desc: '', price: '' }; S.draft.squeeze[k2] = t.type === 'checkbox' ? t.checked : t.value; }
   if (t.id === 'polText') S.draft.policies = t.value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
 }
 async function onSettingsClick(e){
@@ -1270,7 +1556,11 @@ async function onSettingsClick(e){
     if (!v) return toast('Pick a time first.');
     var l = (s.weeklySlots[d] || []).slice(); if (l.indexOf(v) < 0) l.push(v); l.sort(); s.weeklySlots[d] = l; renderSettings(); return;
   }
-  if (t.id === 'svAdd') { s.services.push({ id: '', name: '', price: '' }); renderSettings(); var ins = $$('[data-sv$="|name"]'); ins[ins.length - 1].focus(); return; }
+  if (t.id === 'svAdd') { s.services.push({ id: '', name: '', price: '', removal: false }); renderSettings(); var ins = $$('[data-sv$="|name"]'); ins[ins.length - 1].focus(); return; }
+  if (t.hasAttribute('data-opadd')) { var key = t.getAttribute('data-opadd'); s[key] = s[key] || []; s[key].push({ name: '', price: '', desc: '' }); renderSettings(); var ins2 = $$('[data-op^="' + key + '|"][data-op$="|name"]'); ins2[ins2.length - 1].focus(); return; }
+  if (t.hasAttribute('data-oprm')) { var q = t.getAttribute('data-oprm').split('|'); s[q[0]].splice(+q[1], 1); renderSettings(); return; }
+  if (t.hasAttribute('data-shprm')) { s.shapes.splice(+t.getAttribute('data-shprm'), 1); renderSettings(); return; }
+  if (t.id === 'shpAdd') { var nv = $('#shpNew').value.trim(); if (!nv) return toast('Type a shape name first.'); s.shapes = s.shapes || []; if (s.shapes.indexOf(nv) < 0) s.shapes.push(nv); renderSettings(); return; }
   if (t.hasAttribute('data-svrm')) { s.services.splice(+t.getAttribute('data-svrm'), 1); renderSettings(); return; }
   if (t.id === 'saveSet') {
     t.disabled = true; t.innerHTML = '<span class="spin"></span> Saving';
@@ -1436,6 +1726,7 @@ function bindCommon(){
 }
 function onAdminSheetClick(e){
   var b;
+  if (onEarnClick(e)) return;
   if ((b = e.target.closest('[data-st]'))) {
     var st = b.getAttribute('data-st'), id = b.getAttribute('data-id');
     if (st === 'Cancelled' && b.getAttribute('data-sure') !== '1') { b.setAttribute('data-sure', '1'); b.textContent = 'Sure?'; return; }
@@ -1512,10 +1803,13 @@ function startAdmin(){
     $$('.tab').forEach(function(x){ x.classList.toggle('on', x === t); });
     $$('[data-pane]').forEach(function(p){ p.hidden = p.getAttribute('data-pane') !== S.tab; });
     if (S.tab === 'set') { S.draft = JSON.parse(JSON.stringify(S.admin.settings)); renderSettings(); }
+    if (S.tab === 'money') renderMoney();
   }); });
   $('#showPastBtn').addEventListener('click', function(){ S.showPast = !S.showPast; renderApptList(); });
   $('#addApptBtn').addEventListener('click', function(){ openAddBooking('', ''); });
   $('#apptList').addEventListener('click', onAdminSheetClick);
+  $('#moneyPanel').addEventListener('click', onEarnClick);
+  ['#moneyPanel', '#apptList', '#sheet'].forEach(function(sel){ $(sel).addEventListener('keydown', onEarnKey); });
   $('#setPanel').addEventListener('input', onSettingsInput);
   $('#setPanel').addEventListener('change', onSettingsInput);
   $('#setPanel').addEventListener('click', onSettingsClick);
@@ -1529,9 +1823,9 @@ function demoApi(fn, args){
   return new Promise(function(res){ setTimeout(function(){
     if (fn === 'getPublicData') return res(S.data);
     if (fn === 'createBooking') {
-      var p = args[0], svcs = (S.data.settings.services || []).filter(function(x){ return (p.serviceIds || []).indexOf(x.id) >= 0; });
+      var p = args[0], v = curSvc();
       if (S.data.booked.some(function(b){ return b.date === p.date && b.time === p.time; })) return res({ ok: false, code: 'TAKEN', error: 'Someone just booked that time. Please pick another.' });
-      return res({ ok: true, booking: { code: 'PREVIEW', status: 'Confirmed', date: p.date, time: p.time, service: svcs.map(function(x){ return x.name; }).join(' + '), price: priceTotal(svcs), client: p.name, shape: p.shape || '', photosSent: (p.photos || []).length, photosSaved: (p.photos || []).length } });
+      return res({ ok: true, booking: { code: 'PREVIEW', status: 'Confirmed', date: p.date, time: p.time, service: v ? v.name : '', price: priceTotal(selectedServices()), client: p.name, shape: p.shape || '', length: p.length || '', design: p.design || '', squeeze: p.squeeze ? 'Yes' : '', location: 'Verde Rivers Apartment, Floor 3', photosSent: (p.photos || []).length, photosSaved: (p.photos || []).length } });
     }
     res({ ok: false, error: 'Preview only. This works on the live link.' });
   }, 350); });
