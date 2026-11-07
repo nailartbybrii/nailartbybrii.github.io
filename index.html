@@ -207,7 +207,7 @@ input,textarea,select{font:inherit;color:inherit}
 .pill small{display:block;font-size:9px;letter-spacing:.24em;margin-top:2px;text-transform:uppercase}
 .empty-msg{text-align:center;color:var(--muted);font-size:14px;line-height:1.7;padding:6px 10px 16px}
 .form-wrap{overflow:hidden;max-height:0;opacity:0;transition:max-height .6s var(--ease), opacity .5s var(--ease)}
-.form-wrap.on{max-height:1400px;opacity:1}
+.form-wrap.on{max-height:none;opacity:1}
 .divider{display:flex;align-items:center;gap:12px;margin:18px 0 16px;color:var(--muted);font-size:10px;letter-spacing:.34em;text-transform:uppercase}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line-2)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
@@ -1089,7 +1089,13 @@ function renderDayPills(){
     if (!$('#fullMsg')) box.insertAdjacentHTML('afterend', '<p class="empty-msg" id="fullMsg">This day is fully booked.' + (ig ? '<br>DM <b>@' + esc(ig) + '</b> to join the waitlist.' : '') + '</p>');
   } else if ($('#fullMsg')) $('#fullMsg').remove();
   var fw = $('#formWrap');
-  if (fw) fw.classList.toggle('on', !!S.sel.time);
+  if (fw) {
+    var was = fw.classList.contains('on'), on = !!S.sel.time;
+    fw.classList.toggle('on', on);
+    // Open to the form's real height, then drop the cap so nothing (like the Reserve button) is ever cut off.
+    if (on && !was) { fw.style.maxHeight = fw.scrollHeight + 'px'; setTimeout(function(){ if (fw.classList.contains('on')) fw.style.maxHeight = 'none'; }, 650); }
+    if (!on) fw.style.maxHeight = '';
+  }
   var btn = $('#bookBtn');
   if (btn && !btn.disabled) btn.textContent = S.sel.time ? 'Reserve ' + lab(S.sel.time) : 'Reserve';
 }
