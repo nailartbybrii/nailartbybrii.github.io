@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c1911'/%3E%3Cpath d='M32 12c-7 0-11 6-11 14v22a11 11 0 0 0 22 0V26c0-8-4-14-11-14z' fill='%23ebe2d3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@400;500;600&family=Pinyon+Script&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --page:#e8e3d9; --paper:#f2eee5; --paper-2:#ece6da; --cream:#f7f3ea;
@@ -410,6 +410,189 @@ footer .own{display:block;margin-top:22px;font-size:10px;letter-spacing:.3em;tex
 .field.desc input{font-size:13px;padding:6px 2px}
 .appt .det{font-weight:600;color:var(--ink)}
 
+/* ================= LANDING PAGE (client) ================= */
+body.m-client{
+  --page:#9fa4a9; --paper:#f7f7f5; --paper-2:#ecece9; --cream:#fbfbfa;
+  --ink:#2f2f2f; --ink-2:#565656; --muted:#8c8c8a; --faint:#b6b6b3;
+  --line:#cdcdc9; --line-2:#e3e3df;
+  --choc:#2b2b2b; --choc-2:#444; --tan:#e8c3cf; --rose:#d68aa4; --pink:#f3c4d4; --pink-ink:#c2668a;
+  --cond:'Oswald','Arial Narrow',Impact,sans-serif; --script:'Pinyon Script','Snell Roundhand',cursive; --mono:'Courier Prime','Courier New',monospace;
+  background:#9aa0a5;
+  background-image:radial-gradient(90% 55% at 50% 0%, #c7cbce 0%, rgba(199,203,206,0) 70%), linear-gradient(180deg,#a7acb1 0%,#959ba0 60%,#8d9398 100%);
+  background-attachment:fixed;
+}
+body.m-client[data-season]{background-image:radial-gradient(90% 55% at 50% 0%, #c7cbce 0%, rgba(199,203,206,0) 70%), linear-gradient(180deg,#a7acb1 0%,#959ba0 60%,#8d9398 100%)}
+body.m-client::before{opacity:.12}
+.m-client .site{position:relative;z-index:2;width:min(calc(100vw - 20px), 580px);margin:12px auto 24px;background:var(--paper);border-radius:30px;
+  padding:12px 12px 22px;box-shadow:0 0 0 6px rgba(255,255,255,.18), 0 40px 80px -30px rgba(30,32,35,.55);opacity:0;animation:rise 1s var(--ease) .05s forwards}
+.topline{display:flex;justify-content:space-between;gap:8px;padding:2px 10px 10px;font-family:var(--cond);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#555;white-space:nowrap;overflow:hidden}
+.topline .wide{display:none}
+@media (min-width:480px){ .topline .wide{display:inline} }
+
+/* photos (Drive) + placeholders */
+[data-photo]{position:relative;overflow:hidden;background:linear-gradient(135deg,#e7e7e4,#d6d7d5);}
+[data-photo] img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease)}
+[data-photo] img.ok{opacity:1}
+[data-photo].empty::after{content:"";position:absolute;inset:0;margin:auto;width:26%;max-width:54px;aspect-ratio:24/34;opacity:.22;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 34'%3E%3Cpath d='M5 33C5 17 7.2 4.5 12 4.5S19 17 19 33z' fill='none' stroke='%23333' stroke-width='1.3'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* hero */
+.hero{position:relative;border-radius:24px;overflow:hidden;height:clamp(300px, 86vw, 420px)}
+.hero-img{position:absolute;inset:0}
+.hero-img.empty{background:radial-gradient(70% 90% at 78% 40%, #dcdcd9 0%, #cfd0ce 45%, #c3c5c4 100%)}
+.hero-img.empty::after{left:auto;right:16%;width:22%;max-width:96px;opacity:.16}
+.hero-fade{position:absolute;inset:0;background:linear-gradient(90deg, rgba(240,240,238,.82) 0%, rgba(240,240,238,.45) 42%, rgba(240,240,238,0) 70%);pointer-events:none}
+.hero-txt{position:absolute;left:8%;top:50%;transform:translateY(-38%);z-index:3;max-width:70%}
+.wm{margin:0;line-height:.86;font-weight:500;color:#5e5e5e;display:flex;flex-direction:column;align-items:flex-start}
+.wm #heroTitle{font-family:var(--cond);font-weight:500;font-size:clamp(44px, 14vw, 72px);text-transform:uppercase;letter-spacing:-.01em;
+  text-shadow:0 1px 0 rgba(255,255,255,.6);opacity:0;animation:fadeUp .9s var(--ease) .35s forwards;transform:translateY(10px)}
+.wm .script{font-family:var(--script);font-weight:400;font-size:clamp(30px, 9.5vw, 46px);color:#4a4a4a;margin:-.08em 0 0 1.1em;text-transform:none;letter-spacing:0;
+  opacity:0;animation:fadeUp .9s var(--ease) .6s forwards;transform:translateY(10px)}
+.ghost-btn{display:inline-block;margin-top:18px;padding:9px 16px;border:1.5px solid #6b6b6b;border-radius:999px;font-family:var(--mono);font-size:clamp(9.5px, 2.8vw, 11.5px);
+  letter-spacing:.08em;text-transform:uppercase;color:#4a4a4a;text-decoration:none;background:rgba(255,255,255,.38);backdrop-filter:blur(3px);
+  transition:background .3s, color .3s, transform .2s;opacity:0;animation:fadeUp .9s var(--ease) .85s forwards}
+.ghost-btn:hover{background:#3a3a3a;color:#fff;border-color:#3a3a3a}
+.ghost-btn:active{transform:scale(.97)}
+.hero-live{position:absolute;right:12px;top:12px;z-index:4;background:rgba(255,255,255,.7)}
+.m-client .live{border-color:rgba(0,0,0,.08);color:#666}
+
+/* pill nav (sticky) */
+.pillnav{position:sticky;top:8px;z-index:20;display:flex;gap:4px;justify-content:center;margin:14px auto 4px;padding:4px;width:max-content;max-width:100%;
+  background:rgba(247,247,245,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line-2);border-radius:999px;box-shadow:0 8px 20px -14px rgba(0,0,0,.4)}
+.pillnav a{padding:8px 15px;border-radius:999px;font-family:var(--cond);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#666;text-decoration:none;transition:all .3s var(--ease)}
+.pillnav a.on{background:#2f2f2f;color:#fff}
+
+/* shared type */
+.h-cond{font-family:var(--cond);font-weight:500;font-size:22px;letter-spacing:.01em;text-transform:uppercase;color:#4a4a4a;margin:0 0 10px;line-height:1.1}
+.h-cond.center{text-align:center}
+.mono{font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#4d4d4d}
+.mono-kick{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a7a7a;margin-bottom:2px}
+.mono-kick.center{text-align:center}
+.card{background:#efefed;border-radius:28px;padding:22px 18px;margin:16px 4px 0}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px;align-items:center}
+.about-txt p{margin:0 0 12px}
+.about-txt p:last-child{margin-bottom:0}
+.about-ph{display:grid;gap:8px}
+.about-ph > div{border-radius:20px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.ph-a{aspect-ratio:1/1.02}
+.ph-b{aspect-ratio:1/.62}
+.social{display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-family:var(--mono);font-size:11.5px;color:#555;text-decoration:none;border-bottom:1px solid transparent}
+.social svg{width:16px;height:16px}
+.social:hover{border-bottom-color:#999}
+
+/* work tiles */
+.work-sec{margin:26px 4px 0}
+.work{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;text-align:center}
+.tile .tp{width:100%;aspect-ratio:.66;border-radius:22px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.tile .lbl{position:relative;z-index:2;margin-top:-15px;padding:5px 10px;border-radius:999px;background:#dcdcd9;border:1.5px solid #f7f7f5;
+  font-family:var(--cond);font-size:clamp(9px,2.6vw,11.5px);letter-spacing:.04em;text-transform:uppercase;color:#4a4a4a;max-width:96%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .sub{margin-top:7px;font-family:var(--mono);font-size:clamp(8.5px,2.3vw,10.5px);letter-spacing:.04em;text-transform:uppercase;color:#777;line-height:1.3}
+.tile .tp{transition:transform .5s var(--ease)}
+.tile:hover .tp{transform:translateY(-3px)}
+
+/* booking calendar */
+.book{padding:20px 14px 18px}
+.book-head{display:flex;justify-content:space-between;align-items:flex-end;padding:0 4px}
+.book .h-cond{margin-bottom:12px}
+.with{display:flex;align-items:center;gap:12px;background:#e4e4e1;border-radius:16px;padding:10px 12px;margin:0 0 14px}
+.with-av{width:40px;height:40px;border-radius:50%;flex:none}
+.with-av.empty::after{width:36%}
+.with-t{display:flex;flex-direction:column;line-height:1.15}
+.with-t small{font-family:var(--cond);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#555}
+.with-t b{font-family:var(--script);font-weight:400;font-size:24px;color:var(--pink-ink);line-height:1}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 10px}
+.cal-nav{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:#444;background:#fafaf9;transition:all .25s}
+.cal-nav svg{width:13px;height:13px}
+.cal-nav:disabled{opacity:.25;cursor:default}
+.cal-nav:not(:disabled):hover{background:#2f2f2f;color:#fff;border-color:#2f2f2f}
+.cal-title{font-family:var(--cond);font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--pink-ink)}
+.cal-dow,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.cal-dow span{font-family:var(--cond);font-size:11px;letter-spacing:.1em;color:#777;padding:4px 0 6px}
+.cal{row-gap:4px}
+.cal.swap{animation:gridIn .45s var(--ease)}
+.dy{position:relative;justify-self:center;width:min(40px, 11vw);height:min(40px, 11vw);border-radius:50%;display:grid;place-items:center;
+  font-family:var(--cond);font-size:clamp(13px, 3.8vw, 15px);color:#b3b3b0;transition:background .25s var(--ease), color .25s, transform .2s}
+.dy.av{background:#e2e2df;color:#2f2f2f;font-weight:500;cursor:pointer}
+.dy.av:hover{background:#d4d4d1}
+.dy.full{color:#9a9a97;cursor:pointer;text-decoration:line-through;text-decoration-thickness:1px}
+.dy.on{background:var(--pink);color:#fff;font-weight:600;box-shadow:0 6px 14px -6px rgba(194,102,138,.7);transform:scale(1.04)}
+.dy.today::after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#2f2f2f}
+.dy.on.today::after{background:#fff}
+.dy:disabled{cursor:default}
+.cal-legend{display:flex;justify-content:center;gap:16px;margin:12px 0 2px;font-family:var(--mono);font-size:10.5px;color:#777}
+.cal-legend span{display:inline-flex;align-items:center;gap:6px}
+.cal-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.lg-sel{background:var(--pink)}.lg-av{background:#e2e2df}.lg-today{width:4px!important;height:4px!important;background:#2f2f2f}
+.day-times{border-top:1px solid #dededb;margin-top:14px;padding-top:14px;min-height:60px}
+.dt-h{font-family:var(--cond);font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--pink-ink);margin:0 2px 10px}
+.chips2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.slot-t{position:relative;min-height:46px;border-radius:14px;border:1px solid #cfcfcb;background:#fafaf9;font-family:var(--mono);font-size:14px;color:#2f2f2f;transition:all .25s var(--ease)}
+.slot-t:hover:not(:disabled){background:#2f2f2f;color:#fff;border-color:#2f2f2f}
+.slot-t:active:not(:disabled){transform:scale(.97)}
+.slot-t small{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#999;margin-top:1px}
+.slot-t.booked,.slot-t.past{border-style:dashed;background:transparent;color:#a3a3a0;cursor:default}
+.slot-t.booked span{position:relative}
+.slot-t.booked span::after{content:"";position:absolute;left:-5px;right:-5px;top:52%;height:1.5px;background:#555;transform-origin:left}
+.slot-t.booked.fresh span::after{animation:strike .9s var(--ease) forwards;transform:scaleX(0)}
+.dt-empty{font-family:var(--mono);font-size:12.5px;color:#777;text-align:center;line-height:1.6;margin:4px 0}
+.dm{font-family:var(--mono);font-size:11.5px;color:#777;text-align:center;margin:14px 6px 0;line-height:1.6}
+.dm a{color:#444}
+.m-client .loading-msg{grid-column:1 / -1;padding:40px 10px;border:0;font-family:var(--mono);font-style:normal;font-size:13px}
+
+/* menu, policies, find, footer */
+.m-client .menu .menu-hint{font-family:var(--mono);font-size:11px;letter-spacing:0;margin:0 0 8px}
+.m-client .menu-h{font-family:var(--cond);font-weight:500;letter-spacing:.12em}
+.m-client .menu-row .nm{font-family:var(--cond);font-size:15px;font-weight:400;text-transform:uppercase;letter-spacing:.03em;color:#3a3a3a}
+.m-client .menu-row .pr{font-family:var(--mono);font-size:12.5px;letter-spacing:0;color:#444}
+.m-client .menu-line{font-family:var(--mono);font-size:12.5px;color:#555}
+.pol{margin:30px 10px 0}
+.pol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 18px;margin-top:16px}
+.pol-item b{display:block;font-family:var(--cond);font-weight:500;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#4a4a4a;margin-bottom:5px}
+.pol-item p{margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.5;color:#555}
+.pol .note{font-size:11.5px;color:#666;margin-top:22px}
+.m-client .find form{margin-top:12px}
+.m-client footer{width:auto;margin:30px 0 0;padding:0 0 4px}
+.m-client footer .fn{font-family:var(--cond);font-style:normal;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:#4a4a4a}
+.m-client footer .ig{font-family:var(--mono);letter-spacing:.06em}
+@media (max-width:360px){ .pol-grid{grid-template-columns:1fr} .card{padding:18px 14px} .pillnav a{padding:7px 11px;font-size:11.5px} }
+@media (min-width:640px){ .m-client .site{margin-top:28px;padding:14px 16px 26px} .card{padding:26px 24px} }
+
+/* booking sheet + confirmation in the landing look */
+.m-client .sheet{background:#f7f7f5}
+.m-client .sh-title{font-family:var(--cond);font-weight:500;text-transform:uppercase;font-size:30px;letter-spacing:.02em;color:#3a3a3a}
+.m-client .sh-kick,.m-client .divider{font-family:var(--cond);letter-spacing:.2em}
+.m-client .step-t{font-family:var(--cond);font-style:normal;font-weight:500;text-transform:uppercase;font-size:18px;letter-spacing:.03em}
+.m-client .step-l b{font-family:var(--mono);font-weight:700;letter-spacing:.1em}
+.m-client .done h3{font-family:var(--script);font-style:normal;font-weight:400;font-size:52px;color:#3a3a3a}
+.m-client .ticket .code{font-family:var(--cond);letter-spacing:.2em;font-weight:500}
+.m-client .ticket .r.where b{font-family:var(--cond);font-weight:500;font-size:19px;text-transform:uppercase;letter-spacing:.02em}
+.m-client .pill{font-family:var(--mono);letter-spacing:.04em}
+.m-client .opt.on .o-pr,.m-client .opt.on .o-sub{color:var(--tan)}
+.m-client .svc-total b{font-family:var(--cond);font-weight:500}
+
+/* seasonal pieces sit on the hero instead of the old arch */
+.m-client .fdecor{z-index:2}
+
+
+/* landing editor (owner) */
+.slot{border:1px solid var(--line-2);border-radius:16px;padding:8px;margin-bottom:10px;background:rgba(255,255,255,.35)}
+.slot-ph{border-radius:12px;aspect-ratio:1/1}
+.slot.wide .slot-ph{aspect-ratio:16/10}
+.slot.small{margin:0;padding:6px}
+.slot.small .slot-ph{aspect-ratio:.66}
+.slot.small .slot-ctl .lb{display:none}
+.slot-ph.busy::before{content:"";position:absolute;z-index:3;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--ink-2);border-right-color:transparent;animation:spin .8s linear infinite}
+.slot-ctl{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.slot-ctl .lb{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.slot-btns{display:flex;gap:6px;flex-wrap:wrap}
+.up-btn{position:relative;cursor:pointer}
+.lw-row{display:grid;grid-template-columns:96px minmax(0,1fr) 30px;gap:10px;align-items:start;margin-bottom:12px}
+.lw-row .slot.small .btn{padding:0 8px;font-size:9px;letter-spacing:.12em;min-height:32px}
+.lw-row .rm{height:40px;color:var(--muted);font-size:18px}
+
 /* ---------- seasonal themes ---------- */
 #client{position:relative;z-index:1}
 #client .frame{z-index:2}
@@ -464,99 +647,88 @@ body[data-season="dec"]{background-image:radial-gradient(120% 70% at 50% 0%, #f1
 
 <!-- ======================= CLIENT VIEW ======================= -->
 <div id="client" hidden>
-  <div class="brand">
-    <div class="name" id="bizName"></div>
-    <div class="live" id="live" title="This calendar updates automatically"><i></i><span id="liveTxt">Live</span></div>
-  </div>
+  <div class="site">
+    <div class="topline" aria-hidden="true"><span class="tl-a"></span><span class="tl-b"></span><span class="tl-a wide"></span><span class="tl-b wide"></span></div>
 
-  <div class="frame">
-    <div class="fdecor" id="frameDecor" aria-hidden="true"></div>
-    <div class="arch">
-      <div class="arch-in">
-        <div class="mhead">
-          <button class="mnav prev" id="prevM" aria-label="Previous month"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3 5 8l5 5"/></svg></button>
-          <button class="mnav next" id="nextM" aria-label="Next month"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m6 3 5 5-5 5"/></svg></button>
-          <h1 class="month" id="monthTitle" aria-live="polite"></h1>
-          <p class="kick" id="subtitle">Nail Appointments</p>
-          <p class="avail">Availability</p>
+    <section class="hero" id="top">
+      <div class="hero-img" data-photo="hero"></div>
+      <div class="hero-fade"></div>
+      <div class="fdecor" id="frameDecor" aria-hidden="true"></div>
+      <div class="live hero-live" id="live" title="Availability updates automatically"><i></i><span id="liveTxt">Live</span></div>
+      <div class="hero-txt">
+        <h1 class="wm"><span id="heroTitle">Nail Art</span><span class="script" id="heroScript">by Bri</span></h1>
+        <a class="ghost-btn" href="#book" data-jump="book" id="heroBtn">Book your appointment</a>
+      </div>
+    </section>
+
+    <nav class="pillnav" id="pillnav" aria-label="Sections">
+      <a href="#book" data-jump="book">Book</a><a href="#work" data-jump="work">Work</a><a href="#about" data-jump="about">About</a><a href="#policies" data-jump="policies">Policies</a>
+    </nav>
+
+    <section class="card about reveal" id="about">
+      <div class="about-txt">
+        <h2 class="h-cond" id="aboutTitle">Meet your artist</h2>
+        <div class="mono" id="aboutText"></div>
+        <a class="social" id="aboutIg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg><span></span></a>
+      </div>
+      <div class="about-ph"><div class="ph-a" data-photo="about1"></div><div class="ph-b" data-photo="about2"></div></div>
+    </section>
+
+    <section class="work-sec reveal" id="work">
+      <h2 class="h-cond center" id="workTitle">My work</h2>
+      <div class="work" id="workGrid"></div>
+    </section>
+
+    <section class="card book reveal in" id="book">
+      <div class="book-head">
+        <div><div class="mono-kick">Live availability</div><h2 class="h-cond">Pick a date &amp; time</h2></div>
+      </div>
+      <div class="with"><span class="with-av" data-photo="about1" data-small="1"></span><span class="with-t"><small>Booking with</small><b id="withName">Bri</b></span></div>
+      <div class="cal-head">
+        <button class="cal-nav" id="prevM" aria-label="Previous month"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></button>
+        <div class="cal-title" id="calTitle" aria-live="polite"></div>
+        <button class="cal-nav" id="nextM" aria-label="Next month"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></button>
+      </div>
+      <div class="cal-dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+      <div class="cal" id="calGrid" role="grid"></div>
+      <div class="cal-legend"><span><i class="lg-sel"></i>Selected</span><span><i class="lg-av"></i>Open</span><span><i class="lg-today"></i>Today</span></div>
+      <div class="day-times" id="dayTimes"></div>
+      <p class="dm" id="dmLine"></p>
+    </section>
+
+    <section class="card menu reveal" id="menuPanel">
+      <div class="mono-kick center">The menu</div>
+      <h2 class="h-cond center">Services &amp; pricing</h2>
+      <p class="menu-hint">When you book, you’ll pick one option from each step.</p>
+      <div id="menuList"></div>
+    </section>
+
+    <section class="pol reveal" id="policies">
+      <div class="mono-kick center">Please review our</div>
+      <h2 class="h-cond center">Booking policies</h2>
+      <div class="pol-grid" id="policyList"></div>
+      <p class="note mono" id="locLine"></p>
+    </section>
+
+    <section class="card find reveal" id="managePanel">
+      <div class="mono-kick center">Already booked?</div>
+      <h2 class="h-cond center">Find my appointment</h2>
+      <form id="findForm" autocomplete="off">
+        <div class="row2">
+          <label class="field"><span class="lb">Booking code</span><input id="fCode" maxlength="8" autocapitalize="characters" placeholder="ABC123" required></label>
+          <label class="field"><span class="lb">Instagram</span><input id="fIg" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" placeholder="@yourhandle" required></label>
         </div>
-        <div class="dow"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
-        <div class="grid first" id="grid" role="grid"></div>
-        <div class="cta">
-          <div class="big">Tap a time to book</div>
-          <div class="legend"><span><i class="s"></i>Booked</span><span><i class="o"></i>Open</span></div>
-          <div class="small" id="dmLine"></div>
-        </div>
-      </div>
-      <div class="strip" aria-hidden="true">
-        <div class="polka"></div>
-        <svg class="lace" viewBox="0 0 300 130" preserveAspectRatio="none">
-          <defs>
-            <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <circle cx="2.5" cy="2.5" r="1.25" fill="#3a2217" opacity=".62"/>
-            </pattern>
-            <pattern id="flowers" width="54" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
-              <g fill="#f4efe4" stroke="#d9cfbf" stroke-width=".6">
-                <ellipse cx="27" cy="12" rx="5.5" ry="9"/>
-                <ellipse cx="27" cy="34" rx="5.5" ry="9"/>
-                <ellipse cx="16" cy="23" rx="9" ry="5.5"/>
-                <ellipse cx="38" cy="23" rx="9" ry="5.5"/>
-                <circle cx="27" cy="23" r="4.2" fill="#e8dfd0"/>
-                <path d="M0 40 Q8 30 16 40 T32 40" fill="none" stroke="#f4efe4" stroke-width="3"/>
-                <ellipse cx="5" cy="6" rx="3" ry="5" transform="rotate(35 5 6)"/>
-                <ellipse cx="49" cy="42" rx="3" ry="5" transform="rotate(-35 49 42)"/>
-              </g>
-              <g fill="#3a2217" opacity=".5">
-                <circle cx="27" cy="12" r="1.3"/><circle cx="27" cy="34" r="1.3"/><circle cx="16" cy="23" r="1.3"/><circle cx="38" cy="23" r="1.3"/>
-              </g>
-            </pattern>
-            <clipPath id="laceClip">
-              <path d="M0 0 H232 C 244 6 236 16 248 20 C 262 25 250 36 262 42 C 275 48 262 58 272 64 C 284 71 270 80 280 88 C 290 96 276 104 284 112 C 290 118 282 126 286 130 H0 Z"/>
-            </clipPath>
-          </defs>
-          <g clip-path="url(#laceClip)">
-            <rect width="300" height="130" fill="#efe8db"/>
-            <rect width="300" height="130" fill="url(#mesh)"/>
-            <rect width="300" height="130" fill="url(#flowers)"/>
-          </g>
-          <path d="M232 0 C 244 6 236 16 248 20 C 262 25 250 36 262 42 C 275 48 262 58 272 64 C 284 71 270 80 280 88 C 290 96 276 104 284 112 C 290 118 282 126 286 130" fill="none" stroke="#f4efe4" stroke-width="2.4" stroke-dasharray="1 3.2" stroke-linecap="round"/>
-        </svg>
-      </div>
-    </div>
+        <button class="btn line block" type="submit">Look it up</button>
+      </form>
+      <div id="findResult"></div>
+    </section>
+
+    <footer class="reveal">
+      <div class="fn"><span id="footName"></span></div>
+      <a class="ig" id="footIg" target="_blank" rel="noopener"></a>
+      <a class="own" id="ownerLink">Owner login</a>
+    </footer>
   </div>
-
-  <section class="panel reveal" id="menuPanel">
-    <div class="p-kick">The Menu</div>
-    <div class="p-title">Services &amp; Pricing</div>
-    <p class="menu-hint">When you book, you’ll pick one option from each step.</p>
-    <div id="menuList"></div>
-  </section>
-
-  <section class="panel reveal" id="polPanel">
-    <div class="p-kick">Before You Come</div>
-    <div class="p-title">Good to Know</div>
-    <ul class="policies" id="policyList"></ul>
-    <p class="note" id="locLine"></p>
-  </section>
-
-  <section class="panel reveal" id="managePanel">
-    <div class="p-kick">Already Booked?</div>
-    <div class="p-title">Find My Appointment</div>
-    <form id="findForm" autocomplete="off">
-      <div class="row2">
-        <label class="field"><span class="lb">Booking code</span><input id="fCode" maxlength="8" autocapitalize="characters" placeholder="ABC123" required></label>
-        <label class="field"><span class="lb">Instagram</span><input id="fIg" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" placeholder="@yourhandle" required></label>
-      </div>
-      <button class="btn line block" type="submit">Look it up</button>
-    </form>
-    <div id="findResult"></div>
-  </section>
-
-  <footer class="reveal">
-    <div class="fn" id="footName"></div>
-    <a class="ig" id="footIg" target="_blank" rel="noopener"></a>
-    <a class="own" id="ownerLink">Owner login</a>
-  </footer>
 </div>
 
 <!-- ======================= OWNER VIEW ======================= -->
@@ -822,7 +994,7 @@ function renderGrid(gridEl, titleEl, prevBtn, nextBtn, ctx, view, animate){
 
 /* ================================================================ CLIENT */
 function renderClient(){
-  var ctx = clientCtx(), s = ctx.settings;
+  var ctx = clientCtx();
   if (!S.view) {
     var t = ctx.now.date.split('-').map(Number); S.view = { y: t[0], m: t[1] - 1 };
     // Late in the month with nothing left to book? Open on next month instead.
@@ -830,22 +1002,127 @@ function renderClient(){
     for (var dd = t[2]; dd <= dim; dd++) { var yy = t[0] + '-' + pad(t[1]) + '-' + pad(dd); timesFor(ctx, yy).forEach(function(x){ if (slotState(ctx, yy, x) === 'open') openLeft++; }); }
     if (openLeft < 3 && mIndex({ y: t[0], m: t[1] }) <= mIndex(monthBounds(ctx).max)) S.view = t[1] === 12 ? { y: t[0] + 1, m: 0 } : { y: t[0], m: t[1] };
   }
-  renderGrid($('#grid'), $('#monthTitle'), $('#prevM'), $('#nextM'), ctx, S.view, true);
+  renderCal();
   applySeason(S.view.m);
-  if (S.firstGrid) { S.firstGrid = false; setTimeout(function(){ $('#grid').classList.remove('first'); }, 2500); }
   S.fresh = {};
   if (sheetOpen() && S.sheetMode === 'day') renderDayPills();
 }
-
+/* ---------- landing calendar (pick a date & time) ---------- */
+function dayInfo(ctx, ymd){
+  var times = timesFor(ctx, ymd).filter(function(t){ return slotState(ctx, ymd, t) !== 'none'; });
+  var open = times.filter(function(t){ return slotState(ctx, ymd, t) === 'open'; }).length;
+  var booked = times.filter(function(t){ return slotState(ctx, ymd, t) === 'booked'; }).length;
+  return { times: times, open: open, booked: booked };
+}
+function renderCal(animate){
+  var ctx = clientCtx(), v = S.view, b = monthBounds(ctx);
+  $('#calTitle').textContent = MONTHS[v.m] + ' ' + v.y;
+  $('#prevM').disabled = mIndex(v) <= mIndex(b.min);
+  $('#nextM').disabled = mIndex(v) >= mIndex(b.max);
+  var first = new Date(Date.UTC(v.y, v.m, 1)).getUTCDay(), dim = new Date(Date.UTC(v.y, v.m + 1, 0)).getUTCDate();
+  var key = v.y + '-' + pad(v.m + 1) + '-';
+  // keep the chosen day if it's in this month and still has times; otherwise pick the first open day
+  if (!S.calDay || S.calDay.slice(0, 8) !== key || !(function(i){ return i.open || i.booked; })(dayInfo(ctx, S.calDay))) {
+    S.calDay = null;
+    for (var d0 = 1; d0 <= dim; d0++) { if (dayInfo(ctx, key + pad(d0)).open) { S.calDay = key + pad(d0); break; } }
+  }
+  var html = '';
+  for (var i = 0; i < first; i++) html += '<span></span>';
+  for (var d = 1; d <= dim; d++) {
+    var ymd = key + pad(d), inf = dayInfo(ctx, ymd);
+    var cls = inf.open ? 'av' : (inf.booked ? 'full' : 'no');
+    if (ymd === ctx.now.date) cls += ' today';
+    if (ymd === S.calDay) cls += ' on';
+    var lab2 = niceDate(ymd) + (inf.open ? ', ' + inf.open + ' open' : inf.booked ? ', fully booked' : ', no appointments');
+    html += '<button type="button" class="dy ' + cls + '" data-day="' + ymd + '"' + (inf.open || inf.booked ? '' : ' disabled') + ' aria-label="' + esc(lab2) + '" aria-pressed="' + (ymd === S.calDay) + '">' + d + '</button>';
+  }
+  var g = $('#calGrid');
+  g.innerHTML = html;
+  if (animate) { g.classList.remove('swap'); void g.offsetWidth; g.classList.add('swap'); }
+  renderDayTimes();
+}
+function renderDayTimes(){
+  var box = $('#dayTimes'); if (!box) return;
+  var ctx = clientCtx(), ymd = S.calDay, s = ctx.settings, ig = s.instagram;
+  if (!ymd) {
+    box.innerHTML = '<p class="dt-empty">No open times left this month.' + (!$('#nextM').disabled ? '<br>Tap the arrow to see next month.' : '') + '</p>';
+    return;
+  }
+  var inf = dayInfo(ctx, ymd);
+  var head = '<div class="dt-h">' + WDAYS[wday(ymd)] + ', ' + esc(niceDate(ymd)) + '</div>';
+  var chips = inf.times.map(function(t){
+    var st = slotState(ctx, ymd, t), fresh = S.fresh[ymd + ' ' + t] ? ' fresh' : '';
+    if (st === 'open') return '<button type="button" class="slot-t" data-time="' + t + '"><span>' + lab(t) + '</span></button>';
+    return '<button type="button" class="slot-t ' + st + fresh + '" disabled><span>' + lab(t) + '</span><small>' + (st === 'booked' ? 'Booked' : 'Unavailable') + '</small></button>';
+  }).join('');
+  box.innerHTML = head + '<div class="chips2">' + chips + '</div>' +
+    (!inf.open ? '<p class="dt-empty" style="margin-top:12px">This day is fully booked.' + (ig ? ' DM <b>@' + esc(ig) + '</b> to join the waitlist.' : '') + '</p>' : '');
+}
+function onCalClick(e){
+  var d = e.target.closest('[data-day]');
+  if (d && !d.disabled) {
+    S.calDay = d.getAttribute('data-day');
+    $$('#calGrid .dy').forEach(function(x){ var on = x === d; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+    renderDayTimes();
+    var dt = $('#dayTimes'), r = dt.getBoundingClientRect();
+    if (r.bottom > window.innerHeight) dt.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+function onTimesClick(e){
+  var t = e.target.closest('[data-time]');
+  if (t && !t.disabled && S.calDay) openDay(S.calDay, t.getAttribute('data-time'));
+}
+/* ---------- photos (stored in Bri's Google Drive) ---------- */
+function photoSrc(id, w){ return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + (w || 1200); }
+function setPhoto(el, id, w){
+  if (!el) return;
+  var cur = el.getAttribute('data-id') || '';
+  if (cur === (id || '') && el.hasAttribute('data-done')) return;
+  el.setAttribute('data-id', id || ''); el.setAttribute('data-done', '1');
+  el.innerHTML = '';
+  if (!id) { el.classList.add('empty'); return; }
+  el.classList.add('empty');
+  var img = new Image(); img.alt = ''; img.decoding = 'async'; img.loading = el.classList.contains('hero-img') ? 'eager' : 'lazy';
+  img.onload = function(){ img.classList.add('ok'); el.classList.remove('empty'); };
+  img.onerror = function(){ if (!img.getAttribute('data-alt')) { img.setAttribute('data-alt', '1'); img.src = 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + (w || 1200); } };
+  img.src = photoSrc(id, w);
+  el.appendChild(img);
+}
+function landingOf(s){
+  var L = s.landing || {};
+  return {
+    topLeft: L.topLeft || s.businessName || '', topRight: L.topRight || '', heroTitle: L.heroTitle || 'Nail Art', heroScript: L.heroScript || '',
+    heroButton: L.heroButton || 'Book your appointment', aboutTitle: L.aboutTitle || 'Meet your artist', about: L.about || '',
+    workTitle: L.workTitle || 'My work', work: L.work || [], photos: L.photos || {}
+  };
+}
 function renderStatic(){
-  var s = S.data.settings;
-  document.title = s.businessName + ' · ' + s.subtitle;
-  $('#bizName').textContent = s.businessName;
-  $('#subtitle').textContent = s.subtitle || 'Nail Appointments';
+  var s = S.data.settings, L = landingOf(s);
+  document.title = s.businessName + ' · ' + (s.subtitle || 'Book an appointment');
+  $$('.tl-a').forEach(function(x){ x.textContent = L.topLeft; });
+  $$('.tl-b').forEach(function(x){ x.textContent = L.topRight; });
+  $('#heroTitle').textContent = L.heroTitle;
+  $('#heroScript').textContent = L.heroScript; $('#heroScript').hidden = !L.heroScript;
+  $('#heroBtn').textContent = L.heroButton;
+  setPhoto($('.hero-img'), L.photos.hero, 1400);
+  $('#aboutTitle').textContent = L.aboutTitle;
+  $('#aboutText').innerHTML = L.about.split(/\n{2,}/).map(function(p){ return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
+  setPhoto($('.ph-a'), L.photos.about1, 700);
+  setPhoto($('.ph-b'), L.photos.about2, 700);
+  $$('[data-photo="about1"][data-small]').forEach(function(x){ setPhoto(x, L.photos.about1, 160); });
+  var first = String(s.businessName || '').replace(/^.*\bby\s+/i, '') || 'Bri';
+  $('#withName').textContent = first;
+  var ai = $('#aboutIg');
+  if (s.instagram) { ai.hidden = false; ai.href = 'https://instagram.com/' + encodeURIComponent(s.instagram); ai.querySelector('span').textContent = '@' + s.instagram; } else ai.hidden = true;
+  $('#workTitle').textContent = L.workTitle;
+  var wg = $('#workGrid');
+  $('#work').hidden = !L.work.length;
+  wg.innerHTML = L.work.map(function(w, i){ return '<div class="tile"><div class="tp" data-photo="work' + i + '"></div>' + (w.label ? '<span class="lbl">' + esc(w.label) + '</span>' : '') + (w.sub ? '<span class="sub">' + esc(w.sub) + '</span>' : '') + '</div>'; }).join('');
+  $$('#workGrid [data-photo]').forEach(function(el, i){ setPhoto(el, L.work[i].photo, 500); });
   $('#footName').textContent = s.businessName;
   var ig = $('#footIg');
   if (s.instagram) { ig.textContent = '@' + s.instagram; ig.href = 'https://instagram.com/' + encodeURIComponent(s.instagram); ig.hidden = false; } else ig.hidden = true;
-  $('#dmLine').innerHTML = 'Booked times are crossed out and update live.' + (s.instagram ? '<br>Don’t see your time? DM <a target="_blank" rel="noopener" href="https://ig.me/m/' + encodeURIComponent(s.instagram) + '">@' + esc(s.instagram) + '</a>' : '');
+  $('#dmLine').innerHTML = 'Booked times are crossed out and update live.' + (s.instagram ? '<br>Don’t see a time that works? DM <a target="_blank" rel="noopener" href="https://ig.me/m/' + encodeURIComponent(s.instagram) + '">@' + esc(s.instagram) + '</a>' : '');
   var ml = $('#menuList');
   function rows(list){ return list.map(function(x){ return '<div class="menu-row"><span class="nm">' + esc(x.name) + '</span><span class="dots"></span><span class="pr">' + esc(x.price || '') + '</span></div>'; }).join(''); }
   function line(list){ return '<p class="menu-line">' + list.map(esc).join(' · ') + '</p>'; }
@@ -859,27 +1136,35 @@ function renderStatic(){
     $('#menuPanel').hidden = false;
     ml.innerHTML = groups.map(function(g){ n++; return '<div class="menu-grp"><div class="menu-h"><span>Step ' + n + '</span>' + esc(g[0]) + '</div>' + g[1] + '</div>'; }).join('');
   } else $('#menuPanel').hidden = true;
-  $('#policyList').innerHTML = (s.policies || []).map(function(p){ return '<li><span>' + esc(p) + '</span></li>'; }).join('');
+  // "Deposit: text" shows as a titled policy; plain text gets a number
+  $('#policyList').innerHTML = (s.policies || []).map(function(p, i){
+    var m = /^([^:]{2,28}):\s*(.+)$/.exec(p);
+    return '<div class="pol-item"><b>' + (m ? esc(m[1]) : pad(i + 1)) + '</b><p>' + esc(m ? m[2] : p) + '</p></div>';
+  }).join('');
   $('#locLine').innerHTML = esc(s.location || '') + (s.locationNote ? '<br><span style="color:var(--muted)">' + esc(s.locationNote) + '</span>' : '');
-  $('#polPanel').hidden = !(s.policies && s.policies.length) && !s.location;
+  $('#policies').hidden = !(s.policies && s.policies.length) && !s.location;
   $('#ownerLink').href = (S.appUrl || '') + '?admin=1';
 }
-
+function jumpTo(id){
+  var el = $('#' + id); if (!el) return;
+  var nav = $('#pillnav'), off = nav ? nav.offsetHeight + 16 : 12;
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - off, behavior: 'smooth' });
+}
+function watchSections(){
+  if (!('IntersectionObserver' in window)) return;
+  var links = $$('#pillnav a'), vis = {};
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(x){ vis[x.target.id] = x.isIntersecting ? x.intersectionRatio : 0; });
+    var best = null, bv = 0; ['book', 'work', 'about', 'policies'].forEach(function(k){ if ((vis[k] || 0) > bv) { bv = vis[k]; best = k; } });
+    var hero = $('.hero'), atTop = hero && hero.getBoundingClientRect().bottom > window.innerHeight * 0.55;
+    links.forEach(function(a){ a.classList.toggle('on', !atTop && a.getAttribute('data-jump') === best); });
+  }, { threshold: [0, .15, .35, .6] });
+  ['book', 'work', 'about', 'policies'].forEach(function(k){ var el = $('#' + k); if (el) io.observe(el); });
+}
 function onGridClick(e){
   var cell = e.target.closest('.cell.day'); if (!cell) return;
-  var ymd = cell.getAttribute('data-d');
-  var tEl = e.target.closest('.t');
-  if (S.mode === 'admin') { openAdminDay(ymd); return; }
-  var ctx = clientCtx();
-  var times = timesFor(ctx, ymd).filter(function(t){ return slotState(ctx, ymd, t) !== 'none'; });
-  var anyOpen = times.some(function(t){ return slotState(ctx, ymd, t) === 'open'; });
-  if (!times.length) { toast(ymd < ctx.now.date ? 'That day has passed.' : 'No appointments offered on ' + niceDate(ymd) + '.'); return; }
-  var pre = tEl && tEl.classList.contains('open') ? tEl.getAttribute('data-t') : null;
-  if (tEl && tEl.classList.contains('booked')) toast('That time is taken. Here are the others for ' + niceDate(ymd) + '.');
-  if (!anyOpen && !(tEl && tEl.classList.contains('booked'))) { toast(niceDate(ymd) + ' is fully booked.'); }
-  openDay(ymd, pre);
+  openAdminDay(cell.getAttribute('data-d'));
 }
-
 /* ---------- day sheet (client) ---------- */
 function openDay(ymd, preTime){
   S.sheetDate = ymd; S.sheetMode = 'day';
@@ -1516,7 +1801,29 @@ function renderSettings(){
   }).join('') + '<span class="addt"><input id="shpNew" maxlength="20" placeholder="New shape" style="max-width:130px"><button type="button" id="shpAdd" aria-label="Add shape">+</button></span>';
   var sq = s.squeeze || { on: false, name: 'Squeeze In', desc: '', price: '' };
   function f(k, label, type, extra){ return '<label class="field"><span class="lb">' + label + '</span><input data-k="' + k + '" type="' + (type || 'text') + '" value="' + esc(s[k]) + '"' + (extra || '') + '></label>'; }
-  $('#setPanel').innerHTML =
+  var L = s.landing = s.landing || { work: [], photos: {} }; L.work = L.work || []; L.photos = L.photos || {};
+  function lf(k, label, max){ return '<label class="field"><span class="lb">' + label + '</span><input data-lk="' + k + '" value="' + esc(L[k] || '') + '" maxlength="' + max + '"></label>'; }
+  function slot(id, label, photo, cls){
+    return '<div class="slot ' + (cls || '') + '"><div class="slot-ph" data-photo="' + id + '" data-pid="' + esc(photo || '') + '"></div>' +
+      '<div class="slot-ctl"><span class="lb">' + esc(label) + '</span><span class="slot-btns"><label class="btn line sm up-btn">' + (photo ? 'Change' : 'Upload') + '<input class="file-in" type="file" accept="image/*" data-up="' + id + '"></label>' +
+      (photo ? '<button type="button" class="btn sm" data-uprm="' + id + '">Remove</button>' : '') + '</span></div></div>';
+  }
+  var tiles = L.work.map(function(w, i){
+    return '<div class="lw-row">' + slot('work' + i, 'Tile ' + (i + 1), w.photo, 'small') +
+      '<div class="lw-f"><label class="field"><span class="lb">Label</span><input data-lw="' + i + '|label" value="' + esc(w.label) + '" maxlength="24"></label>' +
+      '<label class="field"><span class="lb">Small text</span><input data-lw="' + i + '|sub" value="' + esc(w.sub) + '" maxlength="40"></label></div>' +
+      '<button type="button" class="rm" data-lwrm="' + i + '" aria-label="Remove tile">×</button></div>';
+  }).join('');
+  var landingHtml = '<div class="sec">Landing page</div><p class="fine" style="text-align:left;margin:0 0 10px">Photos save the moment you upload them. Text saves with the Save changes button.</p>' +
+    '<div class="sub-sec"><b>Photos</b></div>' + slot('hero', 'Main photo (top of page)', L.photos.hero, 'wide') +
+    '<div class="row2">' + slot('about1', 'Artist photo 1', L.photos.about1) + slot('about2', 'Artist photo 2', L.photos.about2) + '</div>' +
+    '<div class="sub-sec"><b>Top of page</b></div>' + '<div class="row2">' + lf('topLeft', 'Top line left', 30) + lf('topRight', 'Top line right', 30) + '</div>' +
+    '<div class="row2">' + lf('heroTitle', 'Big title', 24) + lf('heroScript', 'Script line', 30) + '</div>' + lf('heroButton', 'Button text', 32) +
+    '<div class="sub-sec"><b>Meet your artist</b></div>' + lf('aboutTitle', 'Section title', 30) +
+    '<label class="field"><span class="lb">About you · blank line = new paragraph</span><textarea data-lk="about" rows="6" maxlength="900">' + esc(L.about || '') + '</textarea></label>' +
+    '<div class="sub-sec"><b>My work</b> · photo tiles</div>' + lf('workTitle', 'Section title', 30) + tiles +
+    (L.work.length < 8 ? '<button type="button" class="btn line sm" id="lwAdd">+ Add tile</button>' : '');
+  $('#setPanel').innerHTML = landingHtml +
     '<div class="sec">Weekly times</div><p class="fine" style="text-align:left;margin:0 0 6px">These repeat every week. Change a single date from the Calendar tab.</p>' + wk +
     '<div class="sec">Booking steps</div><p class="fine" style="text-align:left;margin:0 0 6px">Clients pick one option in each step. Leave a price blank to not show one. The estimated total adds up every price they pick.</p>' +
     '<div class="sub-sec"><b>Step 1</b> · Service</div>' + svc + '<button type="button" class="btn line sm" id="svAdd">+ Add service</button>' +
@@ -1530,7 +1837,7 @@ function renderSettings(){
     '<label class="field desc"><input data-sq="desc" value="' + esc(sq.desc || '') + '" maxlength="80" placeholder="Short description (optional)"></label>' +
     '<div class="sec">Business</div>' + f('businessName', 'Business name') + f('subtitle', 'Calendar subtitle') + f('instagram', 'Instagram handle') +
     f('appointmentLocation', 'Appointment address · shown only after booking') + f('location', 'Area shown on the public page') + f('locationNote', 'Location note') +
-    '<div class="sec">Policies</div><label class="field"><span class="lb">One per line</span><textarea id="polText" rows="5">' + esc((s.policies || []).join('\n')) + '</textarea></label>' +
+    '<div class="sec">Policies</div><label class="field"><span class="lb">One per line · start with a title and colon for a heading, e.g. “Deposit: …”</span><textarea id="polText" rows="5">' + esc((s.policies || []).join('\n')) + '</textarea></label>' +
     '<div class="sec">Booking rules</div><div class="row2">' + f('minNoticeHours', 'Min notice (hours)', 'number', ' min="0"') + f('maxDaysOut', 'Book up to (days out)', 'number', ' min="7"') + '</div>' +
     '<div class="row2">' + f('cancelHours', 'Online cancel cutoff (hrs)', 'number', ' min="0"') + f('appointmentMinutes', 'Appt length (min)', 'number', ' min="15"') + '</div>' +
     '<div class="sec">Notifications</div>' + f('notifyEmail', 'Email me new bookings', 'email', ' placeholder="you@gmail.com"') +
@@ -1543,7 +1850,9 @@ function renderSettings(){
     '<div class="stack"><a class="btn line block" target="_blank" rel="noopener" href="' + esc(S.admin.sheetUrl) + '">Open Google Sheet</a>' +
     '<a class="btn line block" href="' + esc(S.admin.appUrl || S.appUrl) + '">View public booking page</a>' +
     '<button class="btn block" id="logoutBtn">Log out</button></div>';
+  $$('#setPanel .slot-ph').forEach(function(el){ setPhoto(el, el.getAttribute('data-pid'), 500); });
 }
+
 function onSettingsInput(e){
   var t = e.target;
   if (t.hasAttribute('data-k')) { var k = t.getAttribute('data-k'); S.draft[k] = t.type === 'checkbox' ? t.checked : t.value; }
@@ -1552,10 +1861,32 @@ function onSettingsInput(e){
   if (t.hasAttribute('data-op')) { var o = t.getAttribute('data-op').split('|'); S.draft[o[0]][+o[1]][o[2]] = t.value; }
   if (t.hasAttribute('data-sq')) { var k2 = t.getAttribute('data-sq'); S.draft.squeeze = S.draft.squeeze || { on: false, name: 'Squeeze In', desc: '', price: '' }; S.draft.squeeze[k2] = t.type === 'checkbox' ? t.checked : t.value; }
   if (t.id === 'polText') S.draft.policies = t.value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
+  if (t.hasAttribute('data-lk')) S.draft.landing[t.getAttribute('data-lk')] = t.value;
+  if (t.hasAttribute('data-lw')) { var w = t.getAttribute('data-lw').split('|'); S.draft.landing.work[+w[0]][w[1]] = t.value; }
+  if (t.hasAttribute('data-up') && e.type === 'change' && t.files && t.files[0]) { uploadSitePhoto(t.getAttribute('data-up'), t.files[0]); t.value = ''; }
+}
+async function uploadSitePhoto(slot, file){
+  var box = $('.slot-ph[data-photo="' + slot + '"]'); if (box) box.classList.add('busy');
+  try {
+    var d = await shrinkImage(file);
+    var r = await aapi('adminSetPhoto', slot, { type: 'image/jpeg', data: d.split(',')[1] }, S.draft.landing);
+    if (!r || !r.ok) { toast((r && r.error) || 'Could not save the photo.'); if (box) box.classList.remove('busy'); return; }
+    gotAdmin(r); S.draft.landing = JSON.parse(JSON.stringify(r.settings.landing)); renderSettings();
+    toast('Photo saved. It’s live on your page.');
+  } catch (err) { if (box) box.classList.remove('busy'); toast('That photo couldn’t be read. Try a screenshot of it instead.'); }
 }
 async function onSettingsClick(e){
   var t = e.target.closest('button'); if (!t) return;
   var s = S.draft;
+  if (t.id === 'lwAdd') { s.landing.work.push({ label: '', sub: '', photo: '' }); renderSettings(); var li = $$('[data-lw$="|label"]'); if (li.length) li[li.length - 1].focus(); return; }
+  if (t.hasAttribute('data-lwrm')) { s.landing.work.splice(+t.getAttribute('data-lwrm'), 1); renderSettings(); toast('Tile removed. Tap Save changes to keep it that way.'); return; }
+  if (t.hasAttribute('data-uprm')) {
+    if (t.getAttribute('data-sure') !== '1') { t.setAttribute('data-sure', '1'); t.textContent = 'Tap to confirm'; return; }
+    t.disabled = true;
+    var rr = await aapi('adminSetPhoto', t.getAttribute('data-uprm'), null, s.landing).catch(function(err){ return { ok: false, error: err.message }; });
+    if (!rr.ok) { t.disabled = false; toast(rr.error || 'Could not remove.'); return; }
+    gotAdmin(rr); S.draft.landing = JSON.parse(JSON.stringify(rr.settings.landing)); renderSettings(); toast('Photo removed.'); return;
+  }
   if (t.hasAttribute('data-wrm')) { var p = t.getAttribute('data-wrm').split('|'); s.weeklySlots[p[0]] = (s.weeklySlots[p[0]] || []).filter(function(x){ return x !== p[1]; }); renderSettings(); return; }
   if (t.hasAttribute('data-wadd')) {
     var d = t.getAttribute('data-wadd'), v = $('[data-wadd-in="' + d + '"]').value;
@@ -1654,6 +1985,8 @@ function buildDecor(key){
   if (!key) return;
   var W = fr.offsetWidth || 360;
   var small = W < 420;
+  var hero = document.body.classList.contains('m-client'); // landing page: decorate the hero photo instead of the arch
+  if (hero) return heroDecor(key, fr, bg, W, small);
   if (key === 'oct') {
     fr.appendChild(el('s-in', '<div class="sway">' + ART.pumpkins + '</div>', { left: '-16px', bottom: '-26px', width: (W * 0.42) + 'px', 'animation-delay': '.9s' }));
     var gx = W / 2 + (W / 2) * Math.cos(-Math.PI / 4) - 18, gy = W / 2 - (W / 2) * Math.sin(Math.PI / 4) - 34;
@@ -1693,6 +2026,40 @@ function buildDecor(key){
     }
   }
 }
+function heroDecor(key, fr, bg, W, small){
+  if (key === 'oct') {
+    fr.appendChild(el('s-in', '<div class="sway">' + ART.pumpkins + '</div>', { right: '-10px', bottom: '-14px', width: (W * 0.36) + 'px', 'animation-delay': '1.1s' }));
+    fr.appendChild(el('s-in', '<div class="bob">' + ART.ghost + '</div>', { right: '22%', top: '22%', width: (small ? 30 : 38) + 'px', 'animation-delay': '1.4s' }));
+    for (var i = 0; i < 4; i++) bg.appendChild(el('bat', '<div style="width:' + rnd(22, 34) + 'px;opacity:' + rnd(.3, .5) + '">' + ART.bat + '</div>', { '--y0': rnd(8, 60) + 'vh', 'animation-duration': rnd(16, 26) + 's', 'animation-delay': (-rnd(0, 20)) + 's' }));
+    var orange = ['#d0884f', '#c1693a', '#e2a46a'];
+    for (var j = 0; j < 10; j++) bg.appendChild(el('fall', '<div style="width:' + rnd(10, 16) + 'px;opacity:.55">' + ART.leaf(orange[j % 3]) + '</div>', { '--x0': rnd(0, 100) + 'vw', '--dx': rnd(-60, 60) + 'px', '--rot': rnd(-360, 360) + 'deg', 'animation-duration': rnd(14, 24) + 's', 'animation-delay': (-rnd(0, 24)) + 's' }));
+  }
+  if (key === 'nov') {
+    var cols = ['#b5652b', '#c98b3a', '#8a4b2a', '#a3542e', '#d1a04a'];
+    var cl = '<div style="position:relative;width:100%;height:100%">';
+    [[0, 30, 46, -25, 0], [30, 10, 40, 20, 1], [52, 34, 34, 60, 2], [8, 0, 30, -70, 3], [70, 22, 28, 10, 4]].forEach(function(p){ cl += '<div style="position:absolute;left:' + p[0] + '%;top:' + p[1] + '%;width:' + p[2] + '%;transform:rotate(' + p[3] + 'deg)">' + ART.leaf(cols[p[4]]) + '</div>'; });
+    cl += '<div style="position:absolute;left:34%;top:48%;width:16%;transform:rotate(-12deg)">' + ART.acorn + '</div></div>';
+    fr.appendChild(el('s-in', '<div class="sway" style="width:100%;height:100%;transform:scaleX(-1)">' + cl + '</div>', { right: '-12px', bottom: '-14px', width: (W * 0.3) + 'px', height: (W * 0.25) + 'px', 'animation-delay': '1s' }));
+    for (var k = 0; k < (small ? 10 : 16); k++) bg.appendChild(el('fall', '<div style="width:' + rnd(12, 20) + 'px;opacity:' + rnd(.45, .75) + '">' + ART.leaf(cols[k % cols.length]) + '</div>', { '--x0': rnd(0, 100) + 'vw', '--dx': rnd(-80, 80) + 'px', '--rot': rnd(-540, 540) + 'deg', 'animation-duration': rnd(11, 20) + 's', 'animation-delay': (-rnd(0, 20)) + 's' }));
+  }
+  if (key === 'dec') {
+    // a string of twinkle lights draped across the top of the hero photo
+    var N = small ? 11 : 15, H = 30, path = '';
+    for (var a = 0; a <= 80; a++) { var x = W * a / 80, y = 6 + Math.abs(Math.sin(a / 80 * Math.PI * 3)) * 16; path += (a ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1) + ' '; }
+    fr.appendChild(el('wire s-in', '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:' + W + 'px"><path d="' + path + '" fill="none" stroke="#3f4d38" stroke-width="1.5" opacity=".85"/></svg>', { 'animation-delay': '.8s' }));
+    var bulbs = ['#f3c86b', '#c9483e', '#7fa06a', '#f6e7c4'];
+    for (var b = 0; b < N; b++) {
+      var bx = W * (b + 0.5) / N, by = 6 + Math.abs(Math.sin((b + 0.5) / N * Math.PI * 3)) * 16 + 5;
+      fr.appendChild(el('bulb', '', { left: bx + 'px', top: by + 'px', color: bulbs[b % 4], 'animation-delay': (b % 4) * 0.4 + 's' }));
+    }
+    fr.appendChild(el('s-in', '<div class="sway">' + ART.ornaments + '</div>', { right: '10px', top: '18px', width: (small ? 74 : 96) + 'px', 'animation-delay': '1s' }));
+    fr.appendChild(el('s-in', ART.holly, { right: '-10px', bottom: '-6px', width: (small ? 70 : 86) + 'px', transform: 'rotate(-18deg)', 'animation-delay': '1.2s' }));
+    for (var f = 0; f < (small ? 24 : 36); f++) {
+      var flake = f % 5 === 0 ? '<div style="width:' + rnd(9, 13) + 'px;opacity:.85">' + ART.snow + '</div>' : '<div style="width:' + rnd(3, 6.5) + 'px;height:' + rnd(3, 6.5) + 'px;border-radius:50%;background:#fff;opacity:' + rnd(.55, .95) + ';box-shadow:0 0 4px rgba(255,255,255,.8)"></div>';
+      bg.appendChild(el('fall', flake, { '--x0': rnd(0, 100) + 'vw', '--dx': rnd(-40, 40) + 'px', '--rot': rnd(-180, 180) + 'deg', 'animation-duration': rnd(9, 18) + 's', 'animation-delay': (-rnd(0, 18)) + 's' }));
+    }
+  }
+}
 var seasonResize;
 window.addEventListener('resize', function(){ clearTimeout(seasonResize); seasonResize = setTimeout(function(){ var k = document.body.getAttribute('data-season'); if (k) buildDecor(k); }, 250); });
 
@@ -1703,7 +2070,7 @@ function stepMonth(isAdmin, dir){
   if (n.m < 0) { n.m = 11; n.y--; } if (n.m > 11) { n.m = 0; n.y++; }
   var b = monthBounds(isAdmin ? adminCtx() : clientCtx());
   if (mIndex(n) < mIndex(b.min) || mIndex(n) > mIndex(b.max)) return;
-  if (isAdmin) { S.adminView = n; renderAdmin(); } else { S.view = n; renderClient(); }
+  if (isAdmin) { S.adminView = n; renderAdmin(); } else { S.view = n; S.calDay = null; renderClient(); var g = $('#calGrid'); g.classList.remove('swap'); void g.offsetWidth; g.classList.add('swap'); }
 }
 
 function bindCommon(){
@@ -1779,7 +2146,11 @@ async function adminPoll(force){
 function startClient(){
   $('#client').hidden = false;
   bindCommon();
-  $('#grid').addEventListener('click', onGridClick);
+  document.body.classList.add('m-client');
+  $('#calGrid').addEventListener('click', onCalClick);
+  $('#dayTimes').addEventListener('click', onTimesClick);
+  document.addEventListener('click', function(e){ var j = e.target.closest('[data-jump]'); if (j) { e.preventDefault(); jumpTo(j.getAttribute('data-jump')); } });
+  watchSections();
   $('#prevM').addEventListener('click', function(){ stepMonth(false, -1); });
   $('#nextM').addEventListener('click', function(){ stepMonth(false, 1); });
   $('#findForm').addEventListener('submit', findBooking);
@@ -1790,9 +2161,9 @@ function startClient(){
   function go(){ renderStatic(); renderClient(); setLive(true); }
   if (S.data) { go(); if (!IN_GAS && !DEMO) refresh(true); }
   else {
-    $('#grid').innerHTML = '<div class="loading-msg">Loading availability<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>';
+    $('#calGrid').innerHTML = '<div class="loading-msg">Loading availability<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>';
     var tries = 0;
-    (function load(){ refresh(true).then(function(){ if (!S.data) { if (++tries < 3) setTimeout(load, 2500); else { $('#grid').innerHTML = '<div class="loading-msg">Couldn\u2019t load. Check your connection and refresh.</div>'; } } }); })();
+    (function load(){ refresh(true).then(function(){ if (!S.data) { if (++tries < 3) setTimeout(load, 2500); else { $('#calGrid').innerHTML = '<div class="loading-msg">Couldn\u2019t load. Check your connection and refresh.</div>'; } } }); })();
   }
   setInterval(function(){ refresh(false); }, 12000);
 }
@@ -1831,7 +2202,7 @@ function demoApi(fn, args){
     if (fn === 'createBooking') {
       var p = args[0], v = curSvc();
       if (S.data.booked.some(function(b){ return b.date === p.date && b.time === p.time; })) return res({ ok: false, code: 'TAKEN', error: 'Someone just booked that time. Please pick another.' });
-      return res({ ok: true, booking: { code: 'PREVIEW', status: 'Confirmed', date: p.date, time: p.time, service: v ? v.name : '', price: priceTotal(selectedServices()), client: p.name, shape: p.shape || '', length: p.length || '', design: p.design || '', squeeze: p.squeeze ? 'Yes' : '', location: 'Verde Rivers Apartment, Floor 3', photosSent: (p.photos || []).length, photosSaved: (p.photos || []).length } });
+      return res({ ok: true, booking: { code: 'PREVIEW', status: 'Confirmed', date: p.date, time: p.time, service: v ? v.name : '', price: priceTotal(selectedServices()), client: p.name, shape: p.shape || '', length: p.length || '', design: p.design || '', squeeze: p.squeeze ? 'Yes' : '', location: 'Address shows here after booking', photosSent: (p.photos || []).length, photosSaved: (p.photos || []).length } });
     }
     res({ ok: false, error: 'Preview only. This works on the live link.' });
   }, 350); });
