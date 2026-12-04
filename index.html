@@ -419,25 +419,37 @@ body.m-client, body.m-owner{
   --cond:'Bebas Neue','League Gothic','Oswald','Arial Narrow',Impact,sans-serif;
   --script:'Imperial Script','Pinyon Script','Snell Roundhand',cursive;
   --mono:'Roboto Mono',ui-monospace,Menlo,Consolas,monospace;
-  --gut:16px; --bar:0px;
-  background:#8e9398;
-  background-image:radial-gradient(80% 50% at 50% 0%, #b4b8bc 0%, rgba(180,184,188,0) 75%), linear-gradient(180deg,#9a9fa4 0%,#8c9196 55%,#7f8489 100%);
-  background-attachment:fixed;
+  --gx:clamp(24px, 8.5vw, 64px); --gt:62px; --gb:26px; --bar:0px;
+  background:transparent!important;
 }
-body.m-client[data-season]{background-image:radial-gradient(80% 50% at 50% 0%, #b4b8bc 0%, rgba(180,184,188,0) 75%), linear-gradient(180deg,#9a9fa4 0%,#8c9196 55%,#7f8489 100%)}
+html:has(body.m-client), html:has(body.m-owner){background:#8a8f94 radial-gradient(90% 60% at 50% 0%, #b3b7bb 0%, #9a9fa4 38%, #868b90 100%) no-repeat;background-size:100% 100%;min-height:100%;overflow-x:hidden}
 body.m-client::before, body.m-owner::before{opacity:.1}
 html:has(body.m-client), body.m-client{height:100%;overflow:hidden;overscroll-behavior:none}
 body.m-client.editing{--bar:54px}
 
+
 /* the white column: always floating on the gray, never edge to edge */
 .m-client .site{position:relative;z-index:2;display:flex;flex-direction:column;
-  width:min(calc(100vw - var(--gut) * 2), 560px);height:calc(var(--app-h, 100vh) - var(--gut) * 2 - var(--bar));
-  margin:calc(var(--gut) + var(--bar)) auto 0;padding:10px 10px 10px;background:var(--paper);border-radius:28px;overflow:hidden;
+  width:min(calc(100vw - var(--gx) * 2), 520px);height:calc(var(--app-h, 100vh) - var(--gt) - var(--gb) - var(--bar));
+  margin:calc(var(--gt) + var(--bar)) auto 0;padding:10px 9px 9px;background:var(--paper);border-radius:28px;overflow:hidden;
   box-shadow:0 0 0 1px rgba(255,255,255,.5) inset, 0 0 0 5px rgba(255,255,255,.14), 0 30px 70px -26px rgba(25,27,30,.6);
   opacity:0;animation:rise .9s var(--ease) .05s forwards}
-@supports (height:100dvh){ .m-client .site{height:calc(min(var(--app-h, 100dvh), 100dvh) - var(--gut) * 2 - var(--bar))} }
-@media (min-width:700px){ body.m-client, body.m-owner{--gut:28px} .m-client .site{max-height:940px;padding:12px 14px 14px} }
-@media (min-width:700px) and (min-height:1000px){ .m-client .site{margin-top:calc((var(--app-h, 100vh) - var(--bar) - 940px) / 2 + var(--bar))} }
+@supports (height:100dvh){ .m-client .site{height:calc(min(var(--app-h, 100dvh), 100dvh) - var(--gt) - var(--gb) - var(--bar))} }
+@media (min-width:700px){ body.m-client, body.m-owner{--gt:96px;--gb:44px} .m-client .site{max-height:900px;padding:12px 14px 14px} }
+@media (min-width:700px) and (min-height:1100px){ .m-client .site{margin-top:calc((var(--app-h, 100vh) - var(--bar) - 900px) / 2 + var(--bar) + 20px)} }
+/* the gray "poster" around the column, like the reference */
+.gray-head{position:fixed;left:0;right:0;top:var(--bar);height:var(--gt);z-index:1;display:grid;place-items:center;pointer-events:none;
+  font-family:var(--cond);font-size:clamp(24px, 7.4vw, 50px);letter-spacing:.03em;text-transform:uppercase;color:#fff;text-shadow:0 2px 14px rgba(40,44,48,.35);white-space:nowrap;
+  opacity:0;animation:fadeUp .9s var(--ease) .2s forwards}
+.gray-art{display:none}
+@media (min-width:900px){
+  .gray-art{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 420'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23e9b9c8'/%3E%3Cstop offset='.5' stop-color='%23f6d6e0'/%3E%3Cstop offset='1' stop-color='%23d79ab0'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23d9dadb'/%3E%3Cstop offset='.5' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23b9bbbd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='70' y='40' width='80' height='120' rx='10' fill='url(%23c)'/%3E%3Crect x='86' y='150' width='48' height='26' fill='%23cfd0d2'/%3E%3Crect x='30' y='172' width='160' height='190' rx='34' fill='rgba(255,255,255,.35)' stroke='rgba(255,255,255,.6)' stroke-width='3'/%3E%3Crect x='42' y='200' width='136' height='150' rx='26' fill='url(%23g)'/%3E%3Cpath d='M58 345c0 30 10 48 10 62s-10 14-10 0' stroke='%23e3a9bc' stroke-width='9' stroke-linecap='round' fill='none'/%3E%3Cellipse cx='70' cy='255' rx='9' ry='34' fill='%23fff' opacity='.35'/%3E%3C/svg%3E") left max(2vw, calc(50vw - 520px)) bottom -40px / 200px auto no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 420'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23d9a7b8'/%3E%3Cstop offset='.5' stop-color='%23efc9d6'/%3E%3Cstop offset='1' stop-color='%23c98aa1'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23d9dadb'/%3E%3Cstop offset='.5' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23b9bbbd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='76' y='60' width='68' height='110' rx='9' fill='url(%23c)'/%3E%3Crect x='88' y='160' width='44' height='24' fill='%23cfd0d2'/%3E%3Crect x='40' y='180' width='140' height='170' rx='60' fill='rgba(255,255,255,.35)' stroke='rgba(255,255,255,.6)' stroke-width='3'/%3E%3Crect x='52' y='206' width='116' height='132' rx='50' fill='url(%23g)'/%3E%3Cellipse cx='80' cy='260' rx='8' ry='28' fill='%23fff' opacity='.35'/%3E%3C/svg%3E") right max(2vw, calc(50vw - 500px)) bottom 30px / 150px auto no-repeat;
+    opacity:.9;animation:fadeUp 1.2s var(--ease) .4s both}
+}
+.editing .gray-head{display:none}
+body.m-client.editing{--gt:16px}
 
 .topline{flex:none;display:flex;justify-content:space-between;gap:8px;padding:0 8px 8px;font-family:var(--cond);font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:#555;white-space:nowrap;overflow:hidden}
 .topline a{text-decoration:none;color:inherit}
@@ -462,7 +474,13 @@ body.m-client.editing{--bar:54px}
 [data-photo].busy::before{content:"";position:absolute;z-index:8;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid #555;border-right-color:transparent;animation:spin .8s linear infinite}
 
 /* home: the hero fills the screen */
-.hero{position:absolute;inset:0;border-radius:22px;overflow:hidden}
+.hero{position:relative;height:calc(100% - 46px);min-height:330px;border-radius:22px;overflow:hidden}
+.scroll-cue{position:absolute;left:50%;bottom:12px;z-index:5;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border-radius:999px;
+  background:rgba(255,255,255,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#555;animation:cue 2.4s ease-in-out 1.6s infinite}
+.scroll-cue svg{width:12px;height:12px}
+@keyframes cue{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,4px)}}
+.editing .scroll-cue{display:none}
+#v-home .scroller{padding-bottom:22px}
 .hero-img{position:absolute;inset:0}
 .hero-img.empty{background:radial-gradient(70% 90% at 78% 40%, #dcdcd9 0%, #cfd0ce 45%, #c3c5c4 100%)}
 .hero-img.empty::after{left:auto;right:9%;width:18%;max-width:90px;opacity:.14}
@@ -486,11 +504,11 @@ body.m-client.editing{--bar:54px}
 /* tab bar */
 .pillnav{flex:none;display:flex;gap:2px;justify-content:center;align-items:center;margin:10px auto 0;padding:4px;width:max-content;max-width:100%;
   background:#efefed;border:1px solid var(--line-2);border-radius:999px;box-shadow:0 8px 20px -16px rgba(0,0,0,.45)}
-.pillnav a{display:grid;place-items:center;min-height:38px;padding:0 14px;border-radius:999px;font-family:var(--cond);font-size:17px;letter-spacing:.04em;text-transform:uppercase;color:#6a6a6a;text-decoration:none;transition:background .3s var(--ease), color .3s}
+.pillnav a{display:grid;place-items:center;min-height:38px;padding:0 22px;border-radius:999px;font-family:var(--cond);font-size:17px;letter-spacing:.04em;text-transform:uppercase;color:#6a6a6a;text-decoration:none;transition:background .3s var(--ease), color .3s}
 .pillnav a.pn-home{padding:0 11px}
 .pillnav a svg{width:17px;height:17px}
 .pillnav a.on{background:#3a3a3a;color:#fff}
-@media (max-width:370px){ .pillnav a{padding:0 10px;font-size:15.5px} .pillnav a.pn-home{padding:0 9px} }
+@media (max-width:370px){ .pillnav a{padding:0 16px} }
 
 /* shared type */
 .h-cond{font-family:var(--cond);font-weight:400;font-size:32px;letter-spacing:-.005em;text-transform:uppercase;color:#555;margin:0 0 12px;line-height:1}
@@ -500,28 +518,60 @@ body.m-client.editing{--bar:54px}
 .mono-kick.center{text-align:center}
 .card{background:#efefed;border-radius:26px;padding:22px 18px;margin:0 0 12px}
 
-/* about page */
-.about{display:flex;flex-direction:column;gap:12px}
-.about-ph{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;align-items:stretch}
-.about-ph > div{border-radius:24px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
-.ph-a{aspect-ratio:.8}
-.ph-b{aspect-ratio:auto}
-.about-txt{background:#efefed;border-radius:26px;padding:22px 20px}
-.about-txt p{margin:0 0 12px}
+/* about (home) */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:14px;align-items:center;margin:14px 0 0;padding:20px 14px 20px 18px}
+.about-ph{display:grid;gap:8px}
+.about-ph > div{border-radius:20px;box-shadow:0 0 0 1.5px rgba(60,60,60,.35)}
+.ph-a{aspect-ratio:1/1.08}
+.ph-b{aspect-ratio:1/.66}
+.about-txt p{margin:0 0 11px}
 .about-txt p:last-child{margin-bottom:0}
-.social{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-family:var(--mono);font-size:12px;color:#555;text-decoration:none;border-bottom:1px solid transparent}
-.social svg{width:16px;height:16px}
+.about .mono{font-size:11.5px;line-height:1.45}
+.about .h-cond{font-size:27px}
+.social{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-family:var(--mono);font-size:11px;color:#555;text-decoration:none;border-bottom:1px solid transparent}
+.social svg{width:15px;height:15px}
 .social:hover{border-bottom-color:#999}
+@media (max-width:350px){ .about{grid-template-columns:1fr} .about-ph{grid-template-columns:1fr 1fr} }
 
-/* work page: photos first */
-.work-sec{padding:8px 4px 0}
-.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin-top:8px}
-.tile{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
-.tile .tp{width:100%;aspect-ratio:.78;border-radius:30px 30px 24px 24px;box-shadow:0 0 0 1px rgba(0,0,0,.1);transition:transform .5s var(--ease)}
-.tile:hover .tp{transform:translateY(-3px)}
-.tile .lbl{position:relative;z-index:2;margin-top:-17px;padding:6px 16px 4px;border-radius:999px;background:#dcdcd9;border:2px solid #f7f7f5;min-width:46%;
-  font-family:var(--cond);font-size:17px;letter-spacing:.03em;line-height:1;text-transform:uppercase;color:#4a4a4a;max-width:96%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile .sub{margin-top:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#777;line-height:1.35;max-width:96%}
+/* my work row (home) */
+.hw{margin:26px 0 0}
+.hw .h-cond{margin-bottom:14px}
+.hw-row{display:grid;grid-template-columns:repeat(var(--n, 4), minmax(0, 1fr));gap:7px;max-width:calc(var(--n, 4) * 25%);margin:0 auto}
+.hw-tile{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit}
+.hw-tile .tp{width:100%;aspect-ratio:.66;border-radius:22px;box-shadow:0 0 0 1.5px rgba(60,60,60,.35);transition:transform .4s var(--ease)}
+.hw-tile:active .tp{transform:scale(.97)}
+.hw-tile .lbl{position:relative;z-index:2;margin-top:-13px;padding:4px 9px 3px;border-radius:999px;background:#dcdcd9;border:1.5px solid #6f6f6f;max-width:98%;
+  font-family:var(--cond);font-size:13px;letter-spacing:.03em;line-height:1;text-transform:uppercase;color:#4a4a4a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hw-tile .sub{margin-top:6px;font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;text-transform:uppercase;color:#777;line-height:1.3}
+.hw-all{display:table;margin:16px auto 0;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#555;text-decoration:none;border-bottom:1px solid #bbb;padding-bottom:2px}
+.hw-all svg{width:12px;height:12px;vertical-align:-2px;margin-left:4px}
+.hw-hint{grid-column:1/-1;margin:8px 0 0;text-align:center;font-family:var(--mono);font-size:10.5px;color:#c2668a}
+
+/* work tab: the lookbook */
+#v-work .scroller{display:flex;flex-direction:column;padding-bottom:6px}
+.lb{padding:8px 0 0;flex:1 0 auto;display:flex;flex-direction:column;min-height:100%}
+.lb-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:4px 6px 12px}
+.lb-head .h-cond{margin:0}
+.lb-ctl{display:flex;align-items:center;gap:6px}
+.lb-count{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#777;margin-right:4px}
+.lb-track{flex:1 1 auto;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:84%;column-gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 6px}
+.lb-track::-webkit-scrollbar{display:none}
+.look{position:relative;scroll-snap-align:start;display:flex;flex-direction:column;transition:opacity .45s var(--ease), transform .45s var(--ease);opacity:.55;transform:scale(.965);transform-origin:left center}
+.look.cur{opacity:1;transform:none}
+.look .tp{width:100%;flex:1 1 auto;min-height:190px;border-radius:30px;box-shadow:0 0 0 1.5px rgba(60,60,60,.3), 0 18px 30px -22px rgba(0,0,0,.5)}
+.look-cap{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;padding:12px 6px 0}
+.look-n{grid-row:span 2;font-family:var(--mono);font-size:11px;color:#999;letter-spacing:.06em}
+.look .lbl{font-family:var(--cond);font-size:28px;line-height:1;letter-spacing:.01em;text-transform:uppercase;color:#4a4a4a}
+.look .sub{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#777;margin-top:4px}
+.look-book{align-self:flex-start;margin:12px 0 0 6px;padding:9px 16px;border:1.5px solid #6b6b6b;border-radius:999px;font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#4a4a4a;text-decoration:none;transition:background .25s,color .25s}
+.look-book:hover,.look-book:active{background:#3a3a3a;color:#fff;border-color:#3a3a3a}
+.lb-dots{flex:none;display:flex;justify-content:center;gap:6px;margin:12px 0 2px}
+.lb-dots button{width:18px;height:4px;border-radius:9px;background:#d6d6d3;transition:all .3s var(--ease)}
+.lb-dots button.on{width:30px;background:#3a3a3a}
+.lb-empty{grid-column:1/-1;padding:60px 10px}
+.tile-add.look{min-height:300px}
+.tile-add.look .tp{display:grid;place-content:center;justify-items:center;gap:6px;border:1.5px dashed #b9b9b5;background:#f1f1ef;box-shadow:none}
+.tile-add.look .tp i{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#888}
 
 /* booking calendar */
 .book{padding:20px 14px 18px}
@@ -541,7 +591,7 @@ body.m-client.editing{--bar:54px}
 .cal-dow span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#888;padding:4px 0 6px}
 .cal{row-gap:4px}
 .cal.swap{animation:gridIn .45s var(--ease)}
-.dy{position:relative;justify-self:center;width:min(40px, 10.6vw);height:min(40px, 10.6vw);border-radius:50%;display:grid;place-items:center;
+.dy{position:relative;justify-self:center;width:min(40px, 9vw);height:min(40px, 9vw);border-radius:50%;display:grid;place-items:center;
   font-family:var(--mono);font-size:clamp(12px, 3.5vw, 14px);color:#b3b3b0;transition:background .25s var(--ease), color .25s, transform .2s}
 .dy.av{background:#e2e2df;color:#2f2f2f;font-weight:500;cursor:pointer}
 .dy.av:hover{background:#d4d4d1}
@@ -618,8 +668,8 @@ body.m-client.editing{--bar:54px}
 .editing [data-edit]:focus{outline:2px solid #c2668a;background:rgba(255,255,255,.55)}
 .editing [data-edit]:empty::before{content:attr(data-ph);color:#a5a5a5;font-style:normal}
 .editing #aboutText{white-space:pre-wrap;display:block;min-height:5em}
-.editing .tile .lbl{overflow:visible;text-overflow:clip;min-width:60%}
-.editing .tile .sub{display:block;min-width:60%}
+.editing .look .lbl,.editing .look .sub{display:block;min-width:60%}
+.editing .look{opacity:1;transform:none}
 .editing .wm #heroTitle,.editing .wm .script,.editing .ghost-btn{opacity:1;animation:none;transform:none}
 .editing .ghost-btn{cursor:text}
 .ed-ph{position:absolute;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none}
@@ -638,7 +688,7 @@ body.m-client.editing{--bar:54px}
 .ed-rm{position:absolute;right:8px;top:8px;pointer-events:auto;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:rgba(40,40,40,.78);color:#fff;font-size:15px;line-height:1;font-family:var(--mono)}
 .ed-rm.sure{background:#c2668a;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
 .hero .ed-rm{right:auto;left:8px;top:auto;bottom:12px}
-.ed-x{position:absolute;z-index:7;left:-4px;top:-6px;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:#fff;color:#555;font-size:16px;line-height:1;box-shadow:0 2px 8px -2px rgba(0,0,0,.35);font-family:var(--mono)}
+.ed-x{position:absolute;z-index:7;left:8px;top:8px;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:#fff;color:#555;font-size:16px;line-height:1;box-shadow:0 2px 8px -2px rgba(0,0,0,.35);font-family:var(--mono)}
 .ed-x.sure{background:#c2668a;color:#fff;font-size:10px;text-transform:uppercase;letter-spacing:.06em}
 .tile-add{cursor:pointer}
 .tile-add .tp{display:grid;place-items:center;border:1.5px dashed #b9b9b5;background:#f1f1ef;box-shadow:none}
@@ -647,7 +697,7 @@ body.m-client.editing{--bar:54px}
 /* ================= OWNER DASHBOARD (same look as the page) ================= */
 body.m-owner{--serif:var(--cond)}
 .m-owner #loginView,.m-owner #dash{position:relative;z-index:2;background:var(--paper);border-radius:28px;box-shadow:0 0 0 5px rgba(255,255,255,.14), 0 30px 70px -26px rgba(25,27,30,.6)}
-.m-owner #dash{--w:100%;width:min(calc(100vw - 32px), 600px);margin:16px auto 28px;padding:14px 14px 18px}
+.m-owner #dash{--w:100%;width:min(calc(100vw - var(--gx) * 2), 600px);margin:var(--gb) auto 40px;padding:14px 12px 18px}
 .m-owner #loginView{width:min(calc(100vw - 32px), 400px);margin:12vh auto 0;padding:34px 22px 30px}
 .m-owner .p-kick{font-family:var(--mono);letter-spacing:.14em}
 .m-owner .p-title{font-style:normal;text-transform:uppercase;font-size:44px;color:#555}
@@ -686,7 +736,7 @@ body.m-owner{--serif:var(--cond)}
 .eh-ph.empty::after{width:34%;opacity:.35}
 .eh-t{display:flex;flex-direction:column;line-height:1.2}
 .eh-t small{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#bbb}
-.eh-t b{font-family:var(--cond);font-weight:400;font-size:27px;letter-spacing:.02em;text-transform:uppercase;line-height:1.05;margin-top:2px}
+.eh-t b{font-family:var(--cond);font-weight:400;font-size:clamp(21px,6vw,27px);letter-spacing:.02em;text-transform:uppercase;line-height:1.05;margin-top:2px}
 .eh-t i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:#cfcfcf;margin-top:3px}
 .ed-hero svg{width:16px;height:16px;color:#f3c4d4}
 .ed-card{background:#efefed;border-radius:20px;padding:16px}
@@ -751,21 +801,55 @@ body[data-season="dec"]{background-image:radial-gradient(120% 70% at 50% 0%, #f1
     <span class="eb-t">Editing your page</span>
     <button class="eb-save" id="edSave" type="button" disabled>Saved</button>
   </div>
+  <div class="gray-head" aria-hidden="true"><span id="ghName">Nail Art By Bri</span></div>
+  <div class="gray-art" aria-hidden="true"></div>
   <div class="site" id="site">
     <div class="topline"><a href="#home" data-view="home" class="tl-home"><span class="tl-a" data-edit="topLeft" data-ph="Top left"></span></a><span class="tl-b" data-edit="topRight" data-ph="Top right"></span></div>
 
     <div class="stage" id="stage">
       <!-- HOME -->
       <section class="view on" data-v="home" id="v-home" aria-label="Home">
-        <div class="hero" id="top">
-          <div class="hero-img" data-photo="hero" data-slot-name="Main photo"></div>
-          <div class="hero-fade"></div>
-          <div class="fdecor" id="frameDecor" aria-hidden="true"></div>
-          <div class="live hero-live" id="live" title="Availability updates automatically"><i></i><span id="liveTxt">Live</span></div>
-          <div class="hero-txt">
-            <h1 class="wm"><span id="heroTitle" data-edit="heroTitle" data-ph="Title">Nail Art</span><span class="script" id="heroScript" data-edit="heroScript" data-ph="script line">by Bri</span></h1>
-            <a class="ghost-btn" href="#book" data-view="book" id="heroBtn"><span data-edit="heroButton" data-ph="Button" id="heroBtnTxt">Book your appointment</span></a>
+        <div class="scroller" id="homeScroll">
+          <div class="hero" id="top">
+            <div class="hero-img" data-photo="hero" data-slot-name="Main photo"></div>
+            <div class="hero-fade"></div>
+            <div class="fdecor" id="frameDecor" aria-hidden="true"></div>
+            <div class="live hero-live" id="live" title="Availability updates automatically"><i></i><span id="liveTxt">Live</span></div>
+            <div class="hero-txt">
+              <h1 class="wm"><span id="heroTitle" data-edit="heroTitle" data-ph="Title">Nail Art</span><span class="script" id="heroScript" data-edit="heroScript" data-ph="script line">by Bri</span></h1>
+              <a class="ghost-btn" href="#book" data-view="book" id="heroBtn"><span data-edit="heroButton" data-ph="Button" id="heroBtnTxt">Book your appointment</span></a>
+            </div>
+            <button type="button" class="scroll-cue" id="scrollCue" aria-label="See more"><span>More</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg></button>
           </div>
+
+          <div class="about card" id="about">
+            <div class="about-txt">
+              <h2 class="h-cond" id="aboutTitle" data-edit="aboutTitle" data-ph="Section title">Meet your artist</h2>
+              <div class="mono" id="aboutText" data-edit="about" data-multi="1" data-ph="Write a little about yourself"></div>
+              <a class="social" id="aboutIg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg><span></span></a>
+            </div>
+            <div class="about-ph"><div class="ph-a" data-photo="about1" data-slot-name="Artist photo 1"></div><div class="ph-b" data-photo="about2" data-slot-name="Artist photo 2"></div></div>
+          </div>
+
+          <div class="hw" id="homeWorkSec">
+            <h2 class="h-cond center" id="homeWorkTitle">My work</h2>
+            <div class="hw-row" id="homeWork"></div>
+            <a class="hw-all" href="#work" data-view="work">See the full lookbook <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+
+          <div class="pol" id="policies">
+            <div class="mono-kick center">Please review our</div>
+            <h2 class="h-cond center">Booking policies</h2>
+            <div class="pol-grid" id="policyList"></div>
+            <p class="note mono" id="locLine"></p>
+          </div>
+
+          <footer>
+            <a class="ghost-btn dark center-btn" href="#book" data-view="book">Book your appointment</a>
+            <div class="fn"><span id="footName"></span></div>
+            <a class="ig" id="footIg" target="_blank" rel="noopener"></a>
+            <a class="own" id="ownerLink">Owner login</a>
+          </footer>
         </div>
       </section>
 
@@ -807,53 +891,25 @@ body[data-season="dec"]{background-image:radial-gradient(120% 70% at 50% 0%, #f1
         </div>
       </section>
 
-      <!-- WORK -->
+      <!-- WORK: lookbook -->
       <section class="view" data-v="work" id="v-work" aria-label="My work">
         <div class="scroller">
-          <div class="work-sec" id="work">
-            <div class="mono-kick center">Recent sets</div>
-            <h2 class="h-cond center" id="workTitle" data-edit="workTitle" data-ph="Section title">My work</h2>
-            <div class="work" id="workGrid"></div>
-            <a class="ghost-btn dark center-btn" href="#book" data-view="book">Book your set</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ABOUT -->
-      <section class="view" data-v="about" id="v-about" aria-label="About">
-        <div class="scroller">
-          <div class="about" id="about">
-            <div class="about-ph"><div class="ph-a" data-photo="about1" data-slot-name="Artist photo 1"></div><div class="ph-b" data-photo="about2" data-slot-name="Artist photo 2"></div></div>
-            <div class="about-txt">
-              <div class="mono-kick">Hello</div>
-              <h2 class="h-cond" id="aboutTitle" data-edit="aboutTitle" data-ph="Section title">Meet your artist</h2>
-              <div class="mono" id="aboutText" data-edit="about" data-multi="1" data-ph="Write a little about yourself"></div>
-              <a class="social" id="aboutIg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg><span></span></a>
+          <div class="lb" id="work">
+            <div class="lb-head">
+              <div><div class="mono-kick">The lookbook</div><h2 class="h-cond" id="workTitle" data-edit="workTitle" data-ph="Section title">My work</h2></div>
+              <div class="lb-ctl"><span class="lb-count" id="lbCount">01 / 04</span>
+                <button type="button" class="cal-nav" id="lbPrev" aria-label="Previous look"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></button>
+                <button type="button" class="cal-nav" id="lbNext" aria-label="Next look"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></button></div>
             </div>
+            <div class="lb-track" id="workGrid"></div>
+            <div class="lb-dots" id="lbDots"></div>
           </div>
-        </div>
-      </section>
-
-      <!-- POLICIES -->
-      <section class="view" data-v="policies" id="v-policies" aria-label="Policies">
-        <div class="scroller">
-          <div class="pol" id="policies">
-            <div class="mono-kick center">Please review our</div>
-            <h2 class="h-cond center">Booking policies</h2>
-            <div class="pol-grid" id="policyList"></div>
-            <p class="note mono" id="locLine"></p>
-          </div>
-          <footer>
-            <div class="fn"><span id="footName"></span></div>
-            <a class="ig" id="footIg" target="_blank" rel="noopener"></a>
-            <a class="own" id="ownerLink">Owner login</a>
-          </footer>
         </div>
       </section>
     </div>
 
     <nav class="pillnav" id="pillnav" aria-label="Pages">
-      <a href="#home" data-view="home" class="pn-home" aria-label="Home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9.5 10 3.5l7 6V17h-4.5v-4.5h-5V17H3z" stroke-linejoin="round"/></svg></a><a href="#book" data-view="book">Book</a><a href="#work" data-view="work">Work</a><a href="#about" data-view="about">About</a><a href="#policies" data-view="policies">Policies</a>
+      <a href="#home" data-view="home">Home</a><a href="#book" data-view="book">Book</a><a href="#work" data-view="work">Work</a>
     </nav>
   </div>
 </div>
@@ -1252,16 +1308,31 @@ function renderStatic(){
   var ai = $('#aboutIg');
   if (s.instagram) { ai.hidden = false; ai.href = 'https://instagram.com/' + encodeURIComponent(s.instagram); ai.querySelector('span').textContent = '@' + s.instagram; } else ai.hidden = true;
   $('#workTitle').textContent = ed ? (L.workTitle || '') : landingOf(s).workTitle;
+  $('#homeWorkTitle').textContent = $('#workTitle').textContent || 'My work';
+  $('#ghName').textContent = s.businessName || L.topLeft || '';
+  // Work tab: a swipeable lookbook
   var wg = $('#workGrid');
-  wg.classList.toggle('few', L.work.length < 3);
   wg.innerHTML = L.work.map(function(w, i){
-    return '<div class="tile" data-tile="' + i + '"><div class="tp" data-photo="work' + i + '" data-slot-name="Tile ' + (i + 1) + '"></div>' +
-      (w.label || ed ? '<span class="lbl" data-edit="w' + i + '|label" data-ph="Label">' + esc(w.label || '') + '</span>' : '') +
-      (w.sub || ed ? '<span class="sub" data-edit="w' + i + '|sub" data-ph="small text">' + esc(w.sub || '') + '</span>' : '') +
-      (ed ? '<button type="button" class="ed-x" data-tilerm="' + i + '" aria-label="Remove tile">×</button>' : '') + '</div>';
-  }).join('') + (ed && L.work.length < 8 ? '<button type="button" class="tile tile-add" id="edTileAdd"><span class="tp"><b>+</b></span><span class="sub">Add a tile</span></button>' : '') +
-    (!ed && !L.work.length ? '<p class="dt-empty" style="grid-column:1/-1">Photos coming soon. Follow along on Instagram.</p>' : '');
-  $$('#workGrid [data-photo]').forEach(function(el, i){ setPhoto(el, L.work[i].photo, 700); });
+    return '<article class="look tile" data-tile="' + i + '"><div class="tp" data-photo="work' + i + '" data-slot-name="Look ' + (i + 1) + '"></div>' +
+      '<div class="look-cap"><span class="look-n">' + pad(i + 1) + '</span>' +
+      (w.label || ed ? '<span class="lbl" data-edit="w' + i + '|label" data-ph="Name this look">' + esc(w.label || '') + '</span>' : '') +
+      (w.sub || ed ? '<span class="sub" data-edit="w' + i + '|sub" data-ph="a few words">' + esc(w.sub || '') + '</span>' : '') + '</div>' +
+      (ed ? '<button type="button" class="ed-x" data-tilerm="' + i + '" aria-label="Remove look">×</button>' : '<a class="look-book" href="#book" data-view="book" data-look="' + i + '">Book this look</a>') + '</article>';
+  }).join('') + (ed && L.work.length < 8 ? '<button type="button" class="look tile tile-add" id="edTileAdd"><span class="tp"><b>+</b><i>Add a look</i></span></button>' : '') +
+    (!ed && !L.work.length ? '<p class="dt-empty lb-empty">Photos coming soon. Follow along on Instagram.</p>' : '');
+  $$('#workGrid [data-photo]').forEach(function(el, i){ setPhoto(el, L.work[i].photo, 900); });
+  $('#lbDots').innerHTML = L.work.map(function(w, i){ return '<button type="button" data-dot="' + i + '" aria-label="Look ' + (i + 1) + '"></button>'; }).join('');
+  $('#v-work .lb-ctl').hidden = L.work.length < 2;
+  lbSync();
+  // Home: a row of the first four looks, like the reference
+  var hw = L.work.slice(0, 4);
+  $('#homeWorkSec').hidden = !hw.length;
+  $('#homeWork').innerHTML = hw.map(function(w, i){
+    return '<a class="hw-tile" href="#work" data-view="work" data-look-go="' + i + '"><span class="tp" data-photo="work' + i + '" data-small="1"></span>' +
+      (w.label ? '<span class="lbl">' + esc(w.label) + '</span>' : '') + (w.sub ? '<span class="sub">' + esc(w.sub) + '</span>' : '') + '</a>';
+  }).join('') + (ed ? '<p class="hw-hint">Change these photos in the Work tab</p>' : '');
+  $('#homeWork').style.setProperty('--n', Math.max(hw.length, 1));
+  $$('#homeWork [data-photo]').forEach(function(el, i){ setPhoto(el, hw[i].photo, 500); });
   $('#footName').textContent = s.businessName;
   var ig = $('#footIg');
   if (s.instagram) { ig.textContent = '@' + s.instagram; ig.href = 'https://instagram.com/' + encodeURIComponent(s.instagram); ig.hidden = false; } else ig.hidden = true;
@@ -1283,12 +1354,13 @@ function renderStatic(){
   $('#policyList').innerHTML = (s.policies || []).map(function(p, i){
     var m = /^([^:]{2,28}):\s*(.+)$/.exec(p);
     return '<div class="pol-item"><b>' + (m ? esc(m[1]) : pad(i + 1)) + '</b><p>' + esc(m ? m[2] : p) + '</p></div>';
-  }).join('') || '<p class="dt-empty" style="grid-column:1/-1">No policies posted yet.</p>';
+  }).join('');
+  $('#policies').hidden = !(s.policies && s.policies.length) && !s.location;
   $('#locLine').innerHTML = esc(s.location || '') + (s.locationNote ? '<br><span style="color:var(--muted)">' + esc(s.locationNote) + '</span>' : '');
   $('#ownerLink').href = (S.appUrl || '') + '?admin=1';
   if (ed) decorateEditor();
 }
-var VIEWS = ['home', 'book', 'work', 'about', 'policies'];
+var VIEWS = ['home', 'book', 'work'];
 function showView(v, instant){
   if (VIEWS.indexOf(v) < 0) v = 'home';
   var cur = S.curView;
@@ -1313,6 +1385,27 @@ function goView(v){
   showView(v);
 }
 function viewFromHash(){ var h = (location.hash || '').replace('#', ''); return VIEWS.indexOf(h) >= 0 ? h : 'home'; }
+function homeSection(){
+  // old #about / #policies links land on the home page at that section
+  var h = (location.hash || '').replace('#', '');
+  if (h !== 'about' && h !== 'policies') return;
+  setTimeout(function(){ var el = $('#' + h), sc = $('#homeScroll'); if (el && sc) sc.scrollTo({ top: el.offsetTop - 8, behavior: 'smooth' }); }, 700);
+}
+/* lookbook (Work tab) */
+function lbStep(){ var t = $('#workGrid'), c = t && t.querySelector('.look'); return c ? c.offsetWidth + parseFloat(getComputedStyle(t).columnGap || 12) : 1; }
+function lbIndex(){ var t = $('#workGrid'); return t ? Math.round(t.scrollLeft / lbStep()) : 0; }
+function lbGo(i, instant){
+  var t = $('#workGrid'), n = t.querySelectorAll('.look').length; if (!n) return;
+  i = Math.max(0, Math.min(n - 1, i));
+  t.scrollTo({ left: i * lbStep(), behavior: instant ? 'auto' : 'smooth' });
+}
+function lbSync(){
+  var t = $('#workGrid'); if (!t) return;
+  var n = t.querySelectorAll('.look:not(.tile-add)').length, i = Math.min(lbIndex(), Math.max(n - 1, 0));
+  $('#lbCount').textContent = pad(n ? i + 1 : 0) + ' / ' + pad(n);
+  $$('#lbDots button').forEach(function(d, k){ d.classList.toggle('on', k === i); });
+  $$('#workGrid .look').forEach(function(c, k){ c.classList.toggle('cur', k === lbIndex()); });
+}
 function sizeApp(){
   // a true one-screen app: lock the card to the visible height (iOS + Instagram browser bars included)
   document.documentElement.style.setProperty('--app-h', window.innerHeight + 'px');
@@ -1363,6 +1456,7 @@ function openDay(ymd, preTime){
   renderPhotos();
   openSheet();
   restoreDraft();
+  if (S.lookNote && !$('#bNotes').value) $('#bNotes').value = 'Look: ' + S.lookNote;
 }
 /* ---------- booking steps: one pick per step ---------- */
 function curSvc(){ var s = S.data.settings; return (s.services || []).filter(function(x){ return x.id === S.sel.svc; })[0] || null; }
@@ -2427,11 +2521,20 @@ function bindSite(){
   $('#prevM').addEventListener('click', function(){ stepMonth(false, -1); });
   $('#nextM').addEventListener('click', function(){ stepMonth(false, 1); });
   $('#client').addEventListener('click', function(e){
+    var d = e.target.closest('[data-dot]'); if (d) { lbGo(+d.getAttribute('data-dot')); return; }
+    if (e.target.closest('#scrollCue')) { var sc = $('#homeScroll'); sc.scrollTo({ top: $('#about').offsetTop - 8, behavior: 'smooth' }); return; }
     var j = e.target.closest('a[data-view]'); if (!j) return;
     e.preventDefault();
     if (S.editing && e.target.closest('[contenteditable="true"],[contenteditable="plaintext-only"]')) return;
+    if (j.getAttribute('data-view') === 'book' && S.curView !== 'book') S.lookNote = '';
+    if (j.hasAttribute('data-look')) { var w = (landingOf(S.data.settings).work || [])[+j.getAttribute('data-look')]; S.lookNote = w && w.label ? w.label : ''; }
     goView(j.getAttribute('data-view'));
+    if (j.hasAttribute('data-look-go')) { var gi = +j.getAttribute('data-look-go'); setTimeout(function(){ lbGo(gi, true); lbSync(); }, 30); }
+    if (j.hasAttribute('data-look') && S.lookNote) toast('Pick a day and time. “' + S.lookNote + '” is added to your notes.');
   });
+  var lbt; $('#workGrid').addEventListener('scroll', function(){ clearTimeout(lbt); lbt = setTimeout(lbSync, 60); }, { passive: true });
+  $('#lbPrev').addEventListener('click', function(){ lbGo(lbIndex() - 1); });
+  $('#lbNext').addEventListener('click', function(){ lbGo(lbIndex() + 1); });
 }
 function startClient(){
   $('#client').hidden = false;
@@ -2439,7 +2542,7 @@ function startClient(){
   document.body.classList.add('m-client');
   bindSite();
   window.addEventListener('popstate', function(){ showView(viewFromHash()); });
-  showView(viewFromHash(), true);
+  showView(viewFromHash(), true); homeSection();
   $('#findForm').addEventListener('submit', findBooking);
   $('#sheet').addEventListener('input', function(e){ if (e.target.id === 'bName' || e.target.id === 'bIg') saveDraft(); });
   $('#sheet').addEventListener('change', function(e){ if (e.target.id === 'phIn') { addPhotos(e.target.files); e.target.value = ''; } });
